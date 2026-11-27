@@ -26,6 +26,7 @@ module.exports = {
     'website/javascript',
     'website/return',
     'website/cors',
+    'website/farbling',
     'website/turbowarp-blocks',
     'website/translate',
     'website/url-parameters',
