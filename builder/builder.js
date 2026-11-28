@@ -151,7 +151,7 @@ class Builder {
         origin,
         links: page.links,
         headingIds: page.headingIds,
-        exampleExtensionsRoot: pathUtil.join(staticRoot, "example-extensions"),
+        addExampleExtension: (name, code) => addFile(`/example-extensions/${name}.js`, code, page.name),
         getRouteForFile: (file) => pagesByFile[file]?.route,
         addImage: (file) => {
           const path = `/assets/docs/${pathUtil.relative(docsRoot, file).split(pathUtil.sep).join("/")}`;

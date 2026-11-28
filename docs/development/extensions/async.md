@@ -4,8 +4,64 @@ Sometimes you will want your extension to wait for an "asynchronous" or "async" 
 
 Modern JavaScript has a cool utility for dealing with these: [Promises](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise). These are how your block can inform Scratch that your block is waiting for an async operation to complete, and the eventual value.
 
-```extension
-async
+```js extension=async
+class AsyncExtension {
+  getInfo() {
+    return {
+      id: 'asyncexample',
+      name: 'Async Blocks',
+      blocks: [
+        {
+          opcode: 'wait',
+          text: 'wait [TIME] seconds',
+          blockType: Scratch.BlockType.COMMAND,
+          arguments: {
+            TIME: {
+              type: Scratch.ArgumentType.NUMBER,
+              defaultValue: 1
+            }
+          }
+        },
+        {
+          opcode: 'fetch',
+          text: 'fetch [URL]',
+          blockType: Scratch.BlockType.REPORTER,
+          arguments: {
+            URL: {
+              type: Scratch.ArgumentType.STRING,
+              defaultValue: 'https://extensions.turbowarp.org/hello.txt'
+            }
+          }
+        }
+      ]
+    };
+  }
+
+  // highlight-start
+  wait (args) {
+    return new Promise((resolve, reject) => {
+      const timeInMilliseconds = args.TIME * 1000;
+      setTimeout(() => {
+        resolve();
+      }, timeInMilliseconds);
+    });
+  }
+  // highlight-end
+
+  // highlight-start
+  fetch (args) {
+    return fetch(args.URL)
+      .then((response) => {
+        return response.text();
+      })
+      .catch((error) => {
+        console.error(error);
+        return 'Uh oh! Something went wrong.';
+      });
+  }
+  // highlight-end
+}
+Scratch.extensions.register(new AsyncExtension());
 ```
 
 Notice the async blocks are defined the same as other blocks in getInfo(). The only difference is the return value of the function.

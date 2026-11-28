@@ -68,8 +68,34 @@ An interesting thing to note about this template is that it is backward compatib
 
 Here you can see a complete unsandboxed extension:
 
-```extension
-unsandboxed/hello-world-unsandboxed
+```js extension=unsandboxed/hello-world-unsandboxed
+(function(Scratch) {
+  'use strict';
+
+  if (!Scratch.extensions.unsandboxed) {
+    throw new Error('This Hello World example must run unsandboxed');
+  }
+
+  class HelloWorld {
+    getInfo() {
+      return {
+        id: 'helloworldunsandboxed',
+        name: 'Unsandboxed Hello World',
+        blocks: [
+          {
+            opcode: 'hello',
+            blockType: Scratch.BlockType.REPORTER,
+            text: 'Hello!'
+          }
+        ]
+      };
+    }
+    hello() {
+      return 'World!';
+    }
+  }
+  Scratch.extensions.register(new HelloWorld());
+})(Scratch);
 ```
 
 If you're using a local HTTP server, save this so you can access it through the server, then load the exact URL [http://localhost:8000/hello-world-unsandboxed.js](http://localhost:8000/hello-world-unsandboxed.js) in TurboWarp. If nothing appears, see the developer console. If you see an error that the extension must be run unsandboxed, most likely you are using an old version of TurboWarp or you didn't load it from a URL that starts with `http://localhost:8000/` exactly. 127.0.0.1 and 0.0.0.0 won't work! It must be localhost, port 8000 exactly.
@@ -118,8 +144,51 @@ Dig around for a while to find what you're looking for. Your developer tools wil
 
 Here is an example of an extension that uses Scratch.vm to toggle turbo mode, similar to the "runtime options" extension on [extensions.turbowarp.org](https://extensions.turbowarp.org/):
 
-```extension
-unsandboxed/turbo-mode
+```js extension=unsandboxed/turbo-mode
+(function(Scratch) {
+  'use strict';
+
+  // highlight-start
+  if (!Scratch.extensions.unsandboxed) {
+    throw new Error('This Turbo Mode example must run unsandboxed');
+  }
+  const vm = Scratch.vm;
+  // highlight-end
+
+  class TurboMode {
+    getInfo() {
+      return {
+        id: 'turbomodeunsandboxed',
+        name: 'Turbo Mode',
+        blocks: [
+          {
+            opcode: 'set',
+            blockType: Scratch.BlockType.COMMAND,
+            text: 'set turbo mode to [ENABLED]',
+            arguments: {
+              ENABLED: {
+                type: Scratch.ArgumentType.STRING,
+                menu: 'ENABLED_MENU'
+              }
+            }
+          }
+        ],
+        menus: {
+          ENABLED_MENU: {
+            acceptReporters: true,
+            items: ['on', 'off']
+          }
+        }
+      };
+    }
+    // highlight-start
+    set(args) {
+      vm.setTurboMode(args.ENABLED === 'on');
+    }
+    // highlight-end
+  }
+  Scratch.extensions.register(new TurboMode());
+})(Scratch);
 ```
 
 ## The block utility object
@@ -130,8 +199,76 @@ The BlockUtility object, conventionally called `util`, allows blocks in unsandbo
 
 Here is an example extension that demonstrates using `util.target` to get the name of the current sprite or access variables.
 
-```extension
-unsandboxed/block-utility-examples
+```js extension=unsandboxed/block-utility-examples
+(function(Scratch) {
+  'use strict';
+
+  if (!Scratch.extensions.unsandboxed) {
+    throw new Error('This Block Utility example must run unsandboxed');
+  }
+
+  class BlockUtilityExamples {
+    getInfo() {
+      return {
+        id: 'blockutilityexamples',
+        name: 'BlockUtility Examples',
+        blocks: [
+          {
+            opcode: 'getSpriteName',
+            text: 'sprite name',
+            blockType: Scratch.BlockType.REPORTER,
+          },
+          {
+            opcode: 'doesVariableExist',
+            text: 'is there a [TYPE] named [NAME]?',
+            blockType: Scratch.BlockType.BOOLEAN,
+            arguments: {
+              NAME: {
+                type: Scratch.ArgumentType.STRING,
+                defaultValue: 'my variable'
+              },
+              TYPE: {
+                type: Scratch.ArgumentType.STRING,
+                menu: 'TYPE_MENU',
+                defaultValue: 'list'
+              }
+            }
+          }
+        ],
+        menus: {
+          TYPE_MENU: {
+            acceptReporters: true,
+            items: [
+              // Value here corresponds to the internal types of the variables
+              // in scratch-vm. And yes, broadcasts are actually variables.
+              // https://github.com/TurboWarp/scratch-vm/blob/20c60193c1c567a65cca87b16d22c51963565a43/src/engine/variable.js#L43-L67
+              {
+                text: 'variable',
+                value: ''
+              },
+              'list',
+              {
+                text: 'broadcast',
+                value: 'broadcast_msg'
+              }
+            ]
+          }
+        }
+      };
+    }
+    // highlight-start
+    getSpriteName(args, util) {
+      return util.target.getName();
+    }
+    doesVariableExist(args, util) {
+      const variable = util.target.lookupVariableByNameAndType(args.NAME.toString(), args.TYPE);
+      // Remember: Boolean blocks need to explicitly return a boolean on their own
+      return !!variable;
+    }
+    // highlight-end
+  }
+  Scratch.extensions.register(new BlockUtilityExamples());
+})(Scratch);
 ```
 
 Note that every sprite, script, and block shares the same block utility object. Instead of making a object each time your block runs, it just updates the properties of the shared object for performance. Thus, the only safe time to access `util` is immediately when the block runs. Trying to access `util` in a setTimeout, setInterval, Promise callback, or other non-syncronous callback will not work correctly. If you need to access properties from `util` later, save them in a variable ahead of time.

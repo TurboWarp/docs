@@ -2,8 +2,28 @@
 
 Let's start by creating a very simple extension. This extension just adds a block that reports "Hello, world!":
 
-```extension
-hello-world
+```js extension=hello-world
+class HelloWorld {
+  getInfo() {
+    return {
+      id: 'helloworld',
+      name: 'It works!',
+      blocks: [
+        {
+          opcode: 'hello',
+          blockType: Scratch.BlockType.REPORTER,
+          text: 'Hello!'
+        }
+      ]
+    };
+  }
+
+  hello() {
+    return 'World!';
+  }
+}
+
+Scratch.extensions.register(new HelloWorld());
 ```
 
 The above is a standard component we will use for showing extension code. Make note of the "Try this extension" button by the title -- that link will let you see what this extension does without having to do anything locally. Note that these extensions are primarily for demonstrating API features; they are not intended to be actually used in projects. There will almost always be another extension on [extensions.turbowarp.org](https://extensions.turbowarp.org/) that does the same thing, but better.

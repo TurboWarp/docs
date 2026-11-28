@@ -171,19 +171,17 @@ md.renderer.rules.fence = (tokens, idx, options, env) => {
   const language = token.info.trim();
 
   try {
-    if (language === "extension") {
-      // The block contains a name like "hello-world" or "unsandboxed/turbo-mode"
-      const name = token.content.trim();
-      const file = pathUtil.join(env.exampleExtensionsRoot, `${name}.js`);
-      if (!fs.existsSync(file)) {
-        throw new Error(`missing example extension ${name}`);
-      }
+    // eg. ```js extension=unsandboxed/turbo-mode
+    const extensionMatch = language.match(/^js extension=(\S+)$/);
+    if (extensionMatch) {
+      const name = extensionMatch[1];
+      env.addExampleExtension(name, token.content);
       // Unsandboxed extensions have to be loaded from extensions.turbowarp.org, which has its own copy.
       const extensionURL = name.startsWith("unsandboxed/")
         ? `https://extensions.turbowarp.org/docs-examples/${name}.js`
         : `${env.origin}/example-extensions/${name}.js`;
       const tryURL = `https://turbowarp.org/editor?extension=${extensionURL}`;
-      const { code, highlightedLines } = removeHighlightComments(fs.readFileSync(file, "utf-8"));
+      const { code, highlightedLines } = removeHighlightComments(token.content);
       return renderCodeBlock(code, "js", {
         highlightedLines,
         lineNumbers: true,

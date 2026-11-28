@@ -2,8 +2,40 @@
 
 Often you will want your blocks to take something in as an "input", "argument", or "parameter". Let's learn how to do that with a new example:
 
-```extension
-strict-equality
+```js extension=strict-equality
+class StrictEqualityExtension {
+  getInfo() {
+    return {
+      id: 'strictequalityexample',
+      name: 'Strict Equality',
+      blocks: [
+        // highlight-start
+        {
+          opcode: 'strictlyEquals',
+          blockType: Scratch.BlockType.BOOLEAN,
+          text: '[ONE] strictly equals [TWO]',
+          arguments: {
+            ONE: {
+              type: Scratch.ArgumentType.STRING
+            },
+            TWO: {
+              type: Scratch.ArgumentType.STRING,
+              defaultValue: 'Second value'
+            }
+          }
+        }
+        // highlight-end
+      ]
+    };
+  }
+
+  // highlight-start
+  strictlyEquals(args) {
+    return args.ONE === args.TWO;
+  }
+  // highlight-end
+}
+Scratch.extensions.register(new StrictEqualityExtension());
 ```
 
 Save this code to a file called "strict-equality.js" beside "hello-world.js", and load it the same way you loaded the hello world extension. Most of the code is very similar to the hello world extension. Notice that the strictly equals block in this extension will differentiate between "a" and "A" unlike the normal Scratch equals block.
@@ -63,8 +95,56 @@ Arguments can be a string, number, or boolean regardless of the type specified a
 
 Sometimes you might prefer your blocks to have a dropdown. These are called menus. We will first discuss static menus. These are menus that contain a fixed set of items that never changes.
 
-```extension
-strings-1
+```js extension=strings-1
+class Strings1 {
+  getInfo() {
+    return {
+      id: 'strings1example',
+      name: 'Encoding',
+      blocks: [
+        {
+          opcode: 'convert',
+          blockType: Scratch.BlockType.REPORTER,
+          text: 'convert [TEXT] to [FORMAT]',
+          arguments: {
+            TEXT: {
+              type: Scratch.ArgumentType.STRING,
+              defaultValue: 'Apple'
+            },
+            // highlight-start
+            FORMAT: {
+              type: Scratch.ArgumentType.STRING,
+              menu: 'FORMAT_MENU'
+            }
+            // highlight-end
+          }
+        }
+      ],
+      // highlight-start
+      menus: {
+        FORMAT_MENU: {
+          acceptReporters: true,
+          items: ['uppercase', 'lowercase']
+        }
+      }
+      // highlight-end
+    };
+  }
+
+  convert (args) {
+    if (args.FORMAT === 'uppercase') {
+      // Notice the toString() call: TEXT might be a number or boolean,
+      // so we have to make sure to convert it to a string first so that
+      // it has a toUpperCase() function, otherwise we will get an error!
+      // Remember: the argument's "type" is just a suggestion for the
+      // editor; it's never enforced.
+      return args.TEXT.toString().toUpperCase();
+    } else {
+      return args.TEXT.toString().toLowerCase();
+    }
+  }
+}
+Scratch.extensions.register(new Strings1());
 ```
 
 A similar block is available in the "Text" extension on https://extensions.turbowarp.org/.
@@ -86,8 +166,59 @@ The default value will typically be the first item in the menu's item list. The 
 
 There are some instances where you want the text that is displayed to the user in the dropdown and the value that the block receives internally to be different. For this, items can be a list of objects instead of strings (or just some of the items can be objects).
 
-```extension
-strings-2
+```js extension=strings-2
+class Strings2 {
+  getInfo() {
+    return {
+      id: 'strings2example',
+      name: 'Encoding',
+      blocks: [
+        {
+          opcode: 'convert',
+          blockType: Scratch.BlockType.REPORTER,
+          text: 'convert [TEXT] to [FORMAT]',
+          arguments: {
+            TEXT: {
+              type: Scratch.ArgumentType.STRING,
+              defaultValue: 'Apple'
+            },
+            FORMAT: {
+              type: Scratch.ArgumentType.STRING,
+              menu: 'FORMAT_MENU'
+            }
+          }
+        }
+      ],
+      menus: {
+        FORMAT_MENU: {
+          acceptReporters: true,
+          // highlight-start
+          items: [
+            {
+              text: 'UPPERCASE',
+              value: 'up'
+            },
+            {
+              text: 'lowercase',
+              value: 'low'
+            }
+          ]
+          // highlight-end
+        }
+      }
+    };
+  }
+
+  convert (args) {
+    // highlight-next-line
+    if (args.FORMAT === 'up') {
+      return args.TEXT.toString().toUpperCase();
+    } else {
+      return args.TEXT.toString().toLowerCase();
+    }
+  }
+}
+Scratch.extensions.register(new Strings2());
 ```
 
 Notice that, although the dropdown displays UPPERCASE in the editor, the block actually receives "up".
