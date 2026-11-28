@@ -1,7 +1,3 @@
----
-hide_table_of_contents: true
----
-
 # What is the sandbox anyways?
 
 There are two types of custom extensions:

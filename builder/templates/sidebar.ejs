@@ -1,0 +1,16 @@
+<ul>
+  <% for (const item of items) { %>
+    <% if (typeof item === "string") { %>
+      <li><a href="<%= pages[item].route %>"<% if (pages[item].route === route) { %> aria-current="page"<% } %>><%= pages[item].sidebarLabel %></a></li>
+    <% } else { %>
+      <li class="sidebar-category">
+        <% if (item.link) { %>
+          <a class="sidebar-category-label" href="<%= pages[item.link].route %>"<% if (pages[item.link].route === route) { %> aria-current="page"<% } %>><%= item.label %></a>
+        <% } else { %>
+          <span class="sidebar-category-label"><%= item.label %></span>
+        <% } %>
+        <%- include("sidebar", {items: item.items, pages, route}) %>
+      </li>
+    <% } %>
+  <% } %>
+</ul>

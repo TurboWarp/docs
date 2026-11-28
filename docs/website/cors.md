@@ -1,6 +1,5 @@
 ---
 slug: /cors
-hide_table_of_contents: true
 ---
 
 # CORS: Why your fetch block doesn't work
@@ -34,9 +33,7 @@ It depends on what the URL is for.
 
 In [TurboWarp Desktop](https://desktop.turbowarp.org/), there is an option to bypass CORS to allow access to any website. For security reasons it's disabled by default to match normal web browsers. Open up Desktop Settings under the Settings button in the top left (in older versions Desktop Settings is under the ? button in the top right instead):
 
-import settingsMenu from './assets/desktop-settings.png';
-
-<p><img src={settingsMenu} height={596/2} width={632/2} /></p>
+<p><img src="./assets/desktop-settings.png" width="316" height="298"></p>
 
 When the desktop settings window opens, check the box by "Allow extensions to access any website".
 

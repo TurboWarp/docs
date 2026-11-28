@@ -1,6 +1,5 @@
 ---
 slug: /new-compiler
-hide_table_of_contents: true
 ---
 
 # New Compiler
@@ -19,7 +18,7 @@ The new compiler is used on the website, the packager, and the desktop app (v1.1
 
 The performance gain varies a lot depending on the project. Some projects run twice as fast, while others are unchanged, but there should be no projects that run slower.
 
-<table style={{textAlign: "center"}}>
+<table style="text-align: center">
     <thead>
         <tr>
             <th>Test</th>

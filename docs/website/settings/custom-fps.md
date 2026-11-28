@@ -1,6 +1,5 @@
 ---
 slug: /custom-fps
-hide_table_of_contents: true
 ---
 
 # 60 FPS (Custom FPS)

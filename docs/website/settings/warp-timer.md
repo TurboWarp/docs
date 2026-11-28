@@ -1,6 +1,5 @@
 ---
 slug: /warp-timer
-hide_table_of_contents: true
 ---
 
 # Warp Timer

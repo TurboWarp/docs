@@ -1,39 +1,24 @@
 {
-  "name": "turbowarp-docs",
+  "name": "@turbowarp/docs",
   "version": "0.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "docusaurus": "docusaurus",
-    "start": "docusaurus start",
-    "build": "docusaurus build",
-    "swizzle": "docusaurus swizzle",
-    "deploy": "docusaurus deploy",
-    "clear": "docusaurus clear",
-    "serve": "docusaurus serve",
-    "write-translations": "docusaurus write-translations",
-    "write-heading-ids": "docusaurus write-heading-ids"
+    "start": "node builder/server.js",
+    "dev": "node builder/server.js",
+    "build": "node builder/build-production.js"
+  },
+  "engines": {
+    "node": ">=24"
   },
   "dependencies": {
-    "@docusaurus/core": "^3.1.0",
-    "@docusaurus/preset-classic": "^3.1.0",
-    "@mdx-js/react": "^3.0.0",
-    "prism-react-renderer": "^2.1.0",
-    "raw-loader": "^4.0.2",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0"
-  },
-  "browserslist": {
-    "production": [
-      "chrome >= 70",
-      "ios >= 12",
-      "safari >= 12",
-      "edge >= 18",
-      "firefox >= 68"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
+    "chokidar": "^4.0.3",
+    "ejs": "^3.1.10",
+    "express": "^5.3.0",
+    "github-slugger": "^2.0.0",
+    "markdown-it": "^15.0.3",
+    "markdown-it-container": "^4.0.0",
+    "pagefind": "^1.6.0",
+    "prismjs": "^1.30.0"
   }
 }

@@ -1,7 +1,3 @@
----
-hide_table_of_contents: true
----
-
 # Wrapping up
 
 We hope that you found this tutorial helpful. Please give feedback and ask questions:

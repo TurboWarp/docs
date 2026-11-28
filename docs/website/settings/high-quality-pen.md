@@ -1,6 +1,5 @@
 ---
 slug: /high-quality-pen
-hide_table_of_contents: true
 ---
 
 # High Quality Pen
@@ -20,8 +19,8 @@ Not all projects will look better with high quality pen enabled.
       <th>High Quality Pen On</th>
     </tr>
     <tr>
-      <td><img src={require('./hqp-off.png').default} height="457" width="457" height="425" /></td>
-      <td><img src={require('./hqp-on.png').default} height="457" width="457" height="425" /></td>
+      <td><img src="./hqp-off.png" width="457" height="425"></td>
+      <td><img src="./hqp-on.png" width="457" height="425"></td>
     </tr>
   </tbody>
 </table>

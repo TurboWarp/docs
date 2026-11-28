@@ -1,6 +1,5 @@
 ---
 slug: /development/scratchx
-hide_table_of_contents: true
 ---
 
 # ScratchX & TurboWarp

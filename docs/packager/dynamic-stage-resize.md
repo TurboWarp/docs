@@ -1,6 +1,5 @@
 ---
 slug: /packager/dynamic-stage-resize
-hide_table_of_contents: true
 ---
 
 # Dynamic stage resize

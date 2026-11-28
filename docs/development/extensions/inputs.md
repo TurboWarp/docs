@@ -1,14 +1,10 @@
----
-hide_table_of_contents: true
----
-
 # Dealing with inputs
-
-import {ExtensionCode} from './utils.js';
 
 Often you will want your blocks to take something in as an "input", "argument", or "parameter". Let's learn how to do that with a new example:
 
-<ExtensionCode title="strict-equality">{require("!raw-loader!@site/static/example-extensions/strict-equality.js")}</ExtensionCode>
+```extension
+strict-equality
+```
 
 Save this code to a file called "strict-equality.js" beside "hello-world.js", and load it the same way you loaded the hello world extension. Most of the code is very similar to the hello world extension. Notice that the strictly equals block in this extension will differentiate between "a" and "A" unlike the normal Scratch equals block.
 
@@ -67,7 +63,9 @@ Arguments can be a string, number, or boolean regardless of the type specified a
 
 Sometimes you might prefer your blocks to have a dropdown. These are called menus. We will first discuss static menus. These are menus that contain a fixed set of items that never changes.
 
-<ExtensionCode title="strings-1">{require("!raw-loader!@site/static/example-extensions/strings-1.js")}</ExtensionCode>
+```extension
+strings-1
+```
 
 A similar block is available in the "Text" extension on https://extensions.turbowarp.org/.
 
@@ -88,7 +86,9 @@ The default value will typically be the first item in the menu's item list. The 
 
 There are some instances where you want the text that is displayed to the user in the dropdown and the value that the block receives internally to be different. For this, items can be a list of objects instead of strings (or just some of the items can be objects).
 
-<ExtensionCode title="strings-2">{require("!raw-loader!@site/static/example-extensions/strings-2.js")}</ExtensionCode>
+```extension
+strings-2
+```
 
 Notice that, although the dropdown displays UPPERCASE in the editor, the block actually receives "up".
 

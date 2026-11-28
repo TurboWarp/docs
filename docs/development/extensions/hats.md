@@ -1,10 +1,4 @@
----
-hide_table_of_contents: true
----
-
 # Events and hats
-
-import {ExtensionCode, Spoiler} from './utils.js';
 
 Event blocks and hat blocks are two types of blocks that allow you to control when a script runs. Even though they look similar, they are different.
 
@@ -22,7 +16,9 @@ Event blocks never get executed; they just mark which scripts to run. For exampl
 
 When you run this block, it doesn't do anything on its own. It just indicates that the things under it should be run. We can create our own event block with similar functionality using `Scratch.BlockType.EVENT`:
 
-<ExtensionCode title="unsandboxed/when-space-key-pressed">{require("!raw-loader!@site/static/example-extensions/unsandboxed/when-space-key-pressed.js")}</ExtensionCode>
+```extension
+unsandboxed/when-space-key-pressed
+```
 
 We'll talk about what `isEdgeActivated: false` means later, but for event blocks this is **required boilerplate**.
 
@@ -45,7 +41,9 @@ In this example we used the keydown event, but you can use anything you want. Tr
 
 You may notice that Scratch's builtin "when key pressed" block has a menu. With our current extension, we would need to add a new block for every key. That's not ideal. Instead, we too can use a menu.
 
-<ExtensionCode title="unsandboxed/when-key-pressed">{require("!raw-loader!@site/static/example-extensions/unsandboxed/when-key-pressed.js")}</ExtensionCode>
+```extension
+unsandboxed/when-key-pressed
+```
 
 The block is defined similar to every other block. Note that event blocks **only support field menus**. You can't have text inputs or anywhere for someone to drop a block. To filter by an argument, it **must be a menu with acceptReporters: false**. (Block types discussed later are more relaxed about this.)
 
@@ -65,7 +63,9 @@ The most common ways to get target objects are:
 
 In this example, we've modified the previous extension to only run the block if they're in the stage.
 
-<ExtensionCode title="unsandboxed/when-key-pressed-stage">{require("!raw-loader!@site/static/example-extensions/unsandboxed/when-key-pressed-stage.js")}</ExtensionCode>
+```extension
+unsandboxed/when-key-pressed-stage
+```
 
 To filter by only sprite and not fields, you can set the second argument to null or an empty object (`{}`).
 
@@ -77,7 +77,9 @@ Consider this script:
 
 You may observe that if you repeatedly press space, the script doesn't restart (which would reset the wait block timer) -- it just keeps executing. If this isn't what you want, set `shouldRestartExistingThreads: true` on the block.
 
-<ExtensionCode title="unsandboxed/when-key-pressed-restart">{require("!raw-loader!@site/static/example-extensions/unsandboxed/when-key-pressed-restart.js")}</ExtensionCode>
+```extension
+unsandboxed/when-key-pressed-restart
+```
 
 If you recreate the same script, as long as you repeatedly press space, the say block will never execute as the script is restarted each time which resets the wait block timer.
 
@@ -87,7 +89,9 @@ Note that if a script whose top block has `shouldRestartExistingThreads: true` r
 
 Finally, startHats returns an array of the Thread objects that it started. You could use this to monitor thread status, determine how many threads were started, etc.
 
-<ExtensionCode title="unsandboxed/broadcast-5">{require("!raw-loader!@site/static/example-extensions/unsandboxed/broadcast-5.js")}</ExtensionCode>
+```extension
+unsandboxed/broadcast-5
+```
 
 ## Predicate-based hat blocks
 
@@ -101,7 +105,9 @@ Predicate-based hat blocks let you create something similar to:
 
 A predicate-based hat is basically a more powerful version of event blocks. It uses the same startHats and supports `shouldRestartExistingThreads`. In addition to that, hat block must define a function that returns true or false. All of the block's inputs will be evaluated, and then the hat block can use that information to determine whether or not the blocks under it should run. The block type is `Scratch.BlockType.HAT`. We can approximate the above as something like:
 
-<ExtensionCode title="unsandboxed/when">{require("!raw-loader!@site/static/example-extensions/unsandboxed/when.js")}</ExtensionCode>
+```extension
+unsandboxed/when
+```
 
 You can test the block like this:
 
@@ -147,7 +153,9 @@ In essence, edge-activated hats let us rewrite that loop as:
 
 To demonstrate this, we can write an extension similar to Scratch's "when timer greater than" block. The blockType is again `Scratch.BlockType.HAT`, but this time with `isEdgeActivated: true`:
 
-<ExtensionCode title="timer-reimplementation">{require("!raw-loader!@site/static/example-extensions/timer-reimplementation.js")}</ExtensionCode>
+```extension
+timer-reimplementation
+```
 
 Notice that we don't have to run startHats -- Scratch automatically runs startHats for each edge activated hat at the beginning of a frame. This lets you use edge activated hats in sandboxed extensions. You also should not use `shouldRestartExistingThreads: true` for edge-activated hats.
 
@@ -190,7 +198,7 @@ Similar to predicate-based hats, edge-activated hats can accept arbitrary inputs
 1. Create an event-based block that runs once every second, another one every 5th second, and another every 10th second.
 1. Combine each of those event blocks into one block with a menu.
 1. Create a command block with a text input that will run a normal Scratch broadcast. The built-in "when I receive" block has the full opcode `event_whenbroadcastreceived` and its single argument is called `BROADCAST_OPTION` which is the name of the broadcast.
-1. Modify the previous exercise's broadcast block to be a reporter that returns a comma-separated list containing the name of each sprite that a new thread was started in. (Hint: <Spoiler>Each thread object contains a .target property, and each target object has a .getName() method.</Spoiler>)
+1. Modify the previous exercise's broadcast block to be a reporter that returns a comma-separated list containing the name of each sprite that a new thread was started in. (Hint: <span class="spoiler">Each thread object contains a .target property, and each target object has a .getName() method.</span>)
 
 ## Next steps
 

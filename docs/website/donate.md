@@ -1,6 +1,5 @@
 ---
 slug: /donate
-hide_table_of_contents: true
 ---
 
 # Donations

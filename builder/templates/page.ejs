@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= title %> | TurboWarp Documentation</title>
+    <% if (description) { %>
+      <meta name="description" content="<%= description %>">
+      <meta property="og:description" content="<%= description %>">
+    <% } %>
+    <meta property="og:title" content="<%= title %> | TurboWarp Documentation">
+    <meta property="og:url" content="<%= siteURL %><%= route %>">
+    <link rel="canonical" href="<%= siteURL %><%= route %>">
+    <% if (noindex) { %>
+      <meta name="robots" content="noindex">
+    <% } %>
+    <link rel="icon" href="/favicon.ico">
+    <link rel="stylesheet" href="/assets/style.css">
+    <link rel="stylesheet" href="/assets/code-theme.css">
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="/assets/site.js" defer></script>
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="navbar-inner">
+        <a class="navbar-brand" href="/">
+          <img src="/assets/turbowarp.svg" alt="" width="32" height="32">
+          <span>TurboWarp Documentation</span>
+        </a>
+        <form class="navbar-search" action="/search" role="search">
+          <input type="search" name="q" placeholder="Search" aria-label="Search documentation">
+        </form>
+      </div>
+    </header>
+
+    <div class="layout">
+      <button class="sidebar-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Menu</button>
+      <aside class="sidebar" id="sidebar">
+        <nav aria-label="Pages">
+          <%- include("sidebar", {items: sidebar, pages, route}) %>
+        </nav>
+      </aside>
+      <script>
+        // Inline so that it runs before the page is shown.
+        // Keep the sidebar scrolled to the same place as the previous page, but make sure the current page is visible.
+        (function () {
+          var sidebar = document.getElementById("sidebar");
+          try {
+            sidebar.scrollTop = +sessionStorage.getItem("sidebar-scroll");
+          } catch (e) {}
+          var current = sidebar.querySelector('[aria-current="page"]');
+          if (current) {
+            var sidebarRect = sidebar.getBoundingClientRect();
+            var currentRect = current.getBoundingClientRect();
+            var visibleBottom = Math.min(sidebarRect.bottom, innerHeight);
+            if (currentRect.top < sidebarRect.top || currentRect.bottom > visibleBottom) {
+              sidebar.scrollTop += (currentRect.top + currentRect.bottom) / 2 - (sidebarRect.top + visibleBottom) / 2;
+            }
+          }
+          addEventListener("pagehide", function () {
+            try {
+              sessionStorage.setItem("sidebar-scroll", sidebar.scrollTop);
+            } catch (e) {}
+          });
+        })();
+      </script>
+
+      <main class="content"<% if (indexed) { %> data-pagefind-body<% } %>>
+        <%- contentHTML %>
+      </main>
+    </div>
+  </body>
+</html>
