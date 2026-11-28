@@ -17,6 +17,8 @@
   --sidebar-current: rgba(255, 76, 76, 0.12);
   --highlighted-line: rgba(255, 215, 0, 0.25);
   --search-match: rgba(255, 215, 0, 0.35);
+  --search-input-text: #000;
+  --search-input-background: rgba(255, 255, 255, 0.9);
 
   --note: #4493f8;
   --tip: #1f883d;
@@ -45,7 +47,9 @@
     --hover: rgba(255, 255, 255, 0.07);
     --sidebar-current: rgba(255, 76, 76, 0.18);
     --highlighted-line: rgba(255, 255, 255, 0.1);
-  --search-match: rgba(255, 215, 0, 0.3);
+    --search-match: rgba(255, 215, 0, 0.3);
+    --search-input-text: var(--text);
+    --search-input-background: var(--background);
 
     --note: #4493f8;
     --tip: #3fb950;
@@ -114,8 +118,8 @@ a:visited {
   padding: 0.25rem 0.6rem;
   border: none;
   border-radius: 4px;
-  color: #000;
-  background: rgba(255, 255, 255, 0.9);
+  color: var(--search-input-text);
+  background: var(--search-input-background);
 }
 
 .layout {
