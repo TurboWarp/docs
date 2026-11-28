@@ -386,6 +386,14 @@ pre {
   }
 }
 
+pre.blocks {
+  margin: 1rem 0;
+  overflow-x: auto;
+}
+pre.blocks svg {
+  display: block;
+}
+
 .admonition {
   --color: var(--note);
   margin: 1rem 0;

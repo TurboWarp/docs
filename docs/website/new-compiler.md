@@ -81,7 +81,15 @@ The broad idea is that the compiler analyzes scripts to determine what kinds of 
 
 Consider this script that sums integers from 1 to 100. Suppose that the block is marked as "run without screen refresh" and warp timer is disabled.
 
-![Script that sums 1 to 100](./assets/sum-1-to-100.svg)
+```scratch
+define sum 1 to 100
+set [sum v] to [0]
+set [i v] to [1]
+repeat (100)
+  change [sum v] by (i)
+  change [i v] by (1)
+end
+```
 
 The old compiler generates:
 

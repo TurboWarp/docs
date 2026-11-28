@@ -1,6 +1,7 @@
 import * as fs from "node:fs";
 import * as fsPromises from "node:fs/promises";
 import * as pathUtil from "node:path";
+import { fileURLToPath } from "node:url";
 import chokidar from "chokidar";
 import renderTemplate from "./render-template.js";
 import { parseFrontMatter, renderDocs } from "./render-docs.js";
@@ -100,6 +101,11 @@ class Builder {
     for (const file of listFiles(staticRoot)) {
       addFile(`/${file}`, fs.readFileSync(pathUtil.join(staticRoot, file)), `static/${file}`);
     }
+    addFile(
+      "/assets/scratchblocks.js",
+      fs.readFileSync(fileURLToPath(import.meta.resolve("@turbowarp/scratchblocks"))),
+      "@turbowarp/scratchblocks"
+    );
 
     const pages = [];
     for (const file of listFiles(docsRoot)) {
@@ -166,6 +172,7 @@ class Builder {
       page.title = page.frontMatter.title || result.title;
       page.sidebarLabel = page.frontMatter.sidebar_label || page.title;
       page.searchSections = result.searchSections;
+      page.usesScratchblocks = result.usesScratchblocks;
     }
 
     // Search results with the same score are shown in sidebar order, then the pages not in the sidebar.
@@ -203,6 +210,7 @@ class Builder {
         pages: pagesById,
         description: "",
         noindex: false,
+        usesScratchblocks: false,
         ...data,
       });
 
@@ -212,6 +220,7 @@ class Builder {
         description: page.description,
         route: page.route,
         contentHTML: page.html,
+        usesScratchblocks: page.usesScratchblocks,
       });
       addFile(routeToOutputPath(page.route), html, page.name);
     }

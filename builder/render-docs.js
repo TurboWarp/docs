@@ -171,6 +171,12 @@ md.renderer.rules.fence = (tokens, idx, options, env) => {
   const language = token.info.trim();
 
   try {
+    if (language === "scratch") {
+      env.usesScratchblocks = true;
+      // Rendered by scratchblocks in the browser because it needs a canvas to measure text
+      return `<pre class="blocks">${escapeHTML(token.content)}</pre>\n`;
+    }
+
     // eg. ```js extension=unsandboxed/turbo-mode
     const extensionMatch = language.match(/^js extension=(\S+)$/);
     if (extensionMatch) {
@@ -273,5 +279,6 @@ export const renderDocs = (markdown, env) => {
     title: h1 === -1 ? "" : getPlainText(tokens[h1 + 1].children).trim(),
     description: paragraph === -1 ? "" : getPlainText(tokens[paragraph + 1].children).trim(),
     searchSections: getSearchSections(tokens),
+    usesScratchblocks: !!env.usesScratchblocks,
   };
 };

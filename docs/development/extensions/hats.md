@@ -12,7 +12,9 @@ Event blocks are only supported in unsandboxed extensions.
 
 Event blocks never get executed; they just mark which scripts to run. For example, consider this block you're familiar with:
 
-![when space key pressed](./assets/when-space-key-pressed.svg)
+```scratch
+when [space v] key pressed
+```
 
 When you run this block, it doesn't do anything on its own. It just indicates that the things under it should be run. We can create our own event block with similar functionality using `Scratch.BlockType.EVENT`:
 
@@ -219,7 +221,11 @@ To filter by only sprite and not fields, you can set the second argument to null
 
 Consider this script:
 
-![](./assets/when-space-pressed-wait-then-say.svg)
+```scratch
+when [space v] key pressed :: extension hat
+wait (2) seconds
+say [Hello!]
+```
 
 You may observe that if you repeatedly press space, the script doesn't restart (which would reset the wait block timer) -- it just keeps executing. If this isn't what you want, set `shouldRestartExistingThreads: true` on the block.
 
@@ -355,7 +361,14 @@ Predicate-based hats are only supported in unsandboxed extensions.
 
 Predicate-based hat blocks let you create something similar to:
 
-![](./assets/forever-if-something-then.svg)
+```scratch
+when flag clicked
+forever
+  if <something :: grey> then
+    . . . :: grey
+  end
+end
+```
 
 A predicate-based hat is basically a more powerful version of event blocks. It uses the same startHats and supports `shouldRestartExistingThreads`. In addition to that, hat block must define a function that returns true or false. All of the block's inputs will be evaluated, and then the hat block can use that information to determine whether or not the blocks under it should run. The block type is `Scratch.BlockType.HAT`. We can approximate the above as something like:
 
@@ -409,7 +422,10 @@ A predicate-based hat is basically a more powerful version of event blocks. It u
 
 You can test the block like this:
 
-![](./assets/when-touching-mouse-change-by-1.svg)
+```scratch
+when <touching (mouse-pointer v)?> :: extension hat
+change [my variable v] by (1)
+```
 
 Note that this is not quite the same. The forever block will run many, many times per frame if there are no visual changes or if the project is in turbo mode, while the hat block will run exactly once per frame.
 
@@ -425,7 +441,13 @@ Predicate-based hats let you run a script when a condition *is* true. Edge-activ
 
 This is a subtle but important difference. Consider these two scripts:
 
-![](./assets/when-timer-differences.svg)
+```scratch
+when [timer v] > (5)
+change [my variable v] by (1)
+
+when <(timer) > (5)> :: extension hat
+change [my variable v] by (1)
+```
 
 While the blocks may look similar, they have a significant difference. The top one will only run *once* when the timer *becomes* 5 while the bottom one will run repeatedly after the timer reaches 5.
 
@@ -435,19 +457,39 @@ Edge-activated hats can be used in any extension, even sandboxed ones
 
 Let's think about how you would implement this using normal Scratch blocks. You could try something like this:
 
-![](./assets/wait-until-something-true.svg)
+```scratch
+when flag clicked
+wait until <something is true :: grey>
+do something :: custom
+```
 
 This will only work once. How could we make it work infinitely many times?
 
-![](./assets/forever-wait-until-something-true.svg)
+```scratch
+when flag clicked
+forever
+  wait until <something is true :: grey>
+  do something :: custom
+end
+```
 
 Almost. Edge activated hats wait for the condition to become false before the script can run again -- a condition can't *become true* if it is already true.
 
-![](./assets/forever-wait-until-something-true-then-not-true.svg)
+```scratch
+when flag clicked
+forever
+  wait until <something is true :: grey>
+  do something :: custom
+  wait until <not <something is true :: grey>>
+end
+```
 
 In essence, edge-activated hats let us rewrite that loop as:
 
-![](./assets/when-something-is-true.svg)
+```scratch
+when something is true :: grey hat
+do something :: custom
+```
 
 To demonstrate this, we can write an extension similar to Scratch's "when timer greater than" block. The blockType is again `Scratch.BlockType.HAT`, but this time with `isEdgeActivated: true`:
 
@@ -508,7 +550,13 @@ Notice that we don't have to run startHats -- Scratch automatically runs startHa
 
 To test this use a script like this:
 
-![](./assets/when-timer-gt-say.svg)
+```scratch
+when flag clicked
+reset timer :: extension
+
+when timer > (3) :: extension hat
+say [Hello!] for (1) seconds
+```
 
 Open up the JavaScript console, press the green flag, then wait a few seconds. You'll see something like this:
 

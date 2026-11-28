@@ -10,7 +10,9 @@ NEW: TurboWarp now supports unsandboxed extensions which add new blocks! https:/
 
 ## is compiled? and is TurboWarp? {#is-compiled}
 
-![is compiled?](./assets/is-compiled.svg)
+```scratch
+<is compiled? :: custom-arg>
+```
 
 See https://scratch.mit.edu/projects/414716080/
 
@@ -22,15 +24,22 @@ Every block beyond this warning is **incompatible** with Scratch. Projects that 
 
 ## last key pressed {#last-key-pressed}
 
-![last key pressed](./assets/last-key-pressed.svg)
+```scratch
+(last key pressed :: #ff4c4c)
+```
 
 It tells you the last key that was pressed. It's intended to be used something like this:
 
-![when any key pressed, do something with last key pressed](./assets/how-to-use-last-key-pressed.svg)
+```scratch
+when [any v] key pressed
+do something with (last key pressed :: #ff4c4c) :: custom
+```
 
 ## mouse button down? {#mouse-button-down}
 
-![primary mouse button down?](./assets/mouse-button-down.svg)
+```scratch
+<[(0) primary v] mouse button down? :: #ff4c4c>
+```
 
 It's like "mouse down?" but lets you check each individual button. Keep in mind that due to how Scratch interprets mouse input, it's possible for a block like "is primary mouse button down?" to report true while the standard "mouse down?" reports false.
 

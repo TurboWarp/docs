@@ -49,7 +49,12 @@ TurboWarp uses a *compiler* while Scratch uses an *interpreter*. This allows Tur
 
 Consider the following script:
 
-![When green flag clicked, forever, move my variable steps](./assets/forever-move-my-variable-steps.svg)
+```scratch
+when flag clicked
+forever
+  move (my variable) steps
+end
+```
 
 Scratch's interpreter walks an [abstract syntax tree](https://en.wikipedia.org/wiki/Abstract_syntax_tree) at runtime. Internally that looks like this:
 

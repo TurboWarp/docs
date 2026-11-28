@@ -12,6 +12,7 @@
     "node": ">=24"
   },
   "dependencies": {
+    "@turbowarp/scratchblocks": "^3.6.7",
     "chokidar": "^4.0.3",
     "ejs": "^3.1.10",
     "express": "^5.3.0",

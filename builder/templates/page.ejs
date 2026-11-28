@@ -70,5 +70,10 @@
         <%- contentHTML %>
       </main>
     </div>
+
+    <% if (usesScratchblocks) { %>
+      <script src="/assets/scratchblocks.js"></script>
+      <script>scratchblocks.renderMatching("pre.blocks", { style: "scratch3" });</script>
+    <% } %>
   </body>
 </html>
