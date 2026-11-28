@@ -35,7 +35,10 @@
     </header>
 
     <div class="layout">
-      <button class="sidebar-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Menu</button>
+      <button class="sidebar-toggle" type="button" aria-expanded="false" aria-controls="sidebar">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M2 3.5h12M2 8h12M2 12.5h12"></path></svg>
+        Menu
+      </button>
       <aside class="sidebar" id="sidebar">
         <nav aria-label="Pages">
           <%- include("sidebar", {items: sidebar, pages, route}) %>

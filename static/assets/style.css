@@ -216,7 +216,10 @@ a:visited {
     border-bottom: 1px solid var(--border);
   }
   .js .sidebar-toggle {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
     width: 100%;
     margin: 0.75rem 0 0;
     padding: 0.5rem;
