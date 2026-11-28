@@ -15,7 +15,9 @@ Unfortunately, this causes problems for apps like TurboWarp and Scratch. For exa
 
 TurboWarp contains no trackers and does not use fingerprinting. We are a small open source project that makes no money; we have no reason to want to fingerprint you. If you use an adblocker that shows you how many requests it blocked, you will see it block zero requests on TurboWarp because, again, we don't track you. See our privacy policy for more information: https://turbowarp.org/privacy.html
 
-You should disable farbling for TurboWarp to prevent issues. You can (and should) leave it on for websites by default - you just need to turn it off for this particular site. The specific steps to do that vary for each browser, but here's the common ones:
+You should disable farbling for TurboWarp to prevent issues. You can (and should) leave it on for websites by default - you just need to turn it off for this particular site. The specific steps to do that vary for each browser, but here's the common ones.
+
+If you can't change browser settings, use [TurboWarp Desktop](https://desktop.turbowarp.org/) instead.
 
 ## Firefox
 
