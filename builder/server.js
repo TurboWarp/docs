@@ -1,14 +1,12 @@
 import express from "express";
-import Builder, { DEVELOPMENT_PORT } from "./builder.js";
+import { DEVELOPMENT_PORT, getFile, watch } from "./builder.js";
 
 let mostRecentBuild = null;
-const builder = new Builder("development");
-await builder.startWatcher((newBuild) => {
-  mostRecentBuild = newBuild;
+watch((files) => {
+  mostRecentBuild = files;
 });
 
 const app = express();
-app.set("strict routing", true);
 app.set("x-powered-by", false);
 
 app.use((req, res, next) => {
@@ -30,18 +28,18 @@ app.use((req, res, next) => {
   if (!mostRecentBuild) {
     res.contentType("text/plain");
     res.status(500);
-    res.send("Build Failed; See Console");
+    res.send("500 Build did not succeed");
     return;
   }
 
   let file = null;
   try {
-    file = mostRecentBuild.getFile(decodeURIComponent(req.path));
+    file = getFile(mostRecentBuild, decodeURIComponent(req.path));
   } catch {
     // Malformed percent-encoding
   }
   if (!file) {
-    file = mostRecentBuild.getFile("/404.html");
+    file = getFile(mostRecentBuild, "/404.html");
     res.status(404);
   }
 

@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "node builder/server.js",
-    "dev": "node builder/server.js",
+    "start": "node --watch builder/server.js",
+    "dev": "node --watch builder/server.js",
     "build": "node builder/build-production.js"
   },
   "engines": {
@@ -13,12 +13,13 @@
   },
   "dependencies": {
     "@turbowarp/scratchblocks": "^3.6.7",
-    "chokidar": "^4.0.3",
     "ejs": "^3.1.10",
-    "express": "^5.3.0",
     "github-slugger": "^2.0.0",
     "markdown-it": "^15.0.3",
     "markdown-it-container": "^4.0.0",
     "prismjs": "^1.30.0"
+  },
+  "devDependencies": {
+    "express": "^5.3.0"
   }
 }
