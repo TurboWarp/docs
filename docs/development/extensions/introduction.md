@@ -4,12 +4,6 @@ Custom extensions are a way for you to add new blocks to TurboWarp using JavaScr
 
 In this tutorial, we will describe how to build custom extensions. The pages can be navigated using the sidebar or links at the bottom of each page. We assume that you read each page in full and do the exercises listed (if any) before going to the next page.
 
-:::info
-**We just rewrote this entire tutorial from the ground up.**
-
-It uses a completely different structure and style. We hope it's easier to follow. There's a good chance there are some errors and omissions in this tutorial. [Let me know what you think](https://scratch.mit.edu/users/GarboMuffin/#comments). Thanks!
-:::
-
 When people refer to "extensions", there are a few things they could be referring to:
 
 | |Can access Scratch internals|Can be loaded by URL|
