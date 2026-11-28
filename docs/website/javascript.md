@@ -1,6 +1,5 @@
 ---
 slug: /javascript
-hide_table_of_contents: true
 ---
 
 # How to download the JavaScript

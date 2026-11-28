@@ -1,6 +1,5 @@
 ---
 slug: /unshared-projects
-hide_table_of_contents: true
 ---
 
 # Unshared projects are no longer visible

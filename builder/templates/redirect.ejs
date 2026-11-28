@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="robots" content="noindex">
+    <title>Redirecting...</title>
+    <link rel="canonical" href="<%= siteURL %><%= to %>">
+    <meta http-equiv="refresh" content="0; url=<%= to %>">
+    <script>location.replace(<%- JSON.stringify(to) %> + location.hash);</script>
+  </head>
+  <body>
+    <p>This page has moved to <a href="<%= to %>"><%= to %></a>.</p>
+  </body>
+</html>

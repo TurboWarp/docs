@@ -1,6 +1,5 @@
 ---
 slug: /farbling
-hide_table_of_contents: true
 ---
 
 # Farbling

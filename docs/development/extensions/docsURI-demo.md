@@ -1,7 +1,3 @@
----
-hide_table_of_contents: true
----
-
 # Example docsURI page
 
 The extension that demonstrates how to use docsURI points to this page.

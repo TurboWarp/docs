@@ -1,6 +1,5 @@
 ---
 slug: /packager/special-cloud-behaviors
-hide_table_of_contents: true
 ---
 
 # Special cloud behaviors

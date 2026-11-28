@@ -1,6 +1,5 @@
 ---
 slug: /packager/
-hide_table_of_contents: true
 ---
 
 # TurboWarp Packager

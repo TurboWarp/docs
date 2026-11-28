@@ -1,6 +1,5 @@
 ---
 slug: /packager/commercial-use
-hide_table_of_contents: true
 ---
 
 # Can I sell projects made with the TurboWarp Packager?

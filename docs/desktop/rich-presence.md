@@ -1,17 +1,12 @@
 ---
 slug: /desktop/rich-presence
-sidebar_position: 2
-hide_table_of_contents: true
 ---
 
 # Rich Presence
 
 TurboWarp Desktop supports Rich Presence, which can display the name of the project you're working on and how long you've been working on it on your profile in a certain chat app.
 
-import example from './rich-presence-example.png';
-import settingsMenu from './rich-presence-settings-menu.png';
-
-<p><img src={example} height={97} width={295} /></p>
+<p><img src="./rich-presence-example.png" width="295" height="97"></p>
 
 We're not sure if we're allowed to name which app this works with here due to Scratch guidelines, so we'll just call it "Chat App".
 
@@ -19,7 +14,7 @@ We're not sure if we're allowed to name which app this works with here due to Sc
 
 For privacy, Rich Presence is disabled by default. To enable it, open Desktop Settings through the Settings menu in the top left:
 
-<p><img src={settingsMenu} height={596/2} width={632/2} /></p>
+<p><img src="./rich-presence-settings-menu.png" width="316" height="298"></p>
 
 If the Desktop Settings button does not exist then you are using an old version; update to 1.12.0 or later. In the window that opens up, check the box by Enable Rich Presence. If the option is unavailable, see [supported platforms](#supported-platforms) at the bottom of this page.
 

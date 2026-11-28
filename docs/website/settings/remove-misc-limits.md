@@ -1,6 +1,5 @@
 ---
 slug: /remove-misc-limits
-hide_table_of_contents: true
 ---
 
 # Remove Miscellaneous Limits

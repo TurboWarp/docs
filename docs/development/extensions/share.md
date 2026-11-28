@@ -1,7 +1,3 @@
----
-hide_table_of_contents: true
----
-
 # Sharing your extension
 
 If you want to share your extension with the broader world, you'll have to find a place to put it.

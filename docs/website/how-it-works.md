@@ -1,13 +1,12 @@
 ---
 slug: /how
-hide_table_of_contents: true
 ---
 
 # How TurboWarp runs Scratch projects 10-100x faster
 
 TurboWarp uses a *compiler* while Scratch uses an *interpreter*. This allows TurboWarp to run somewhere between 10-100x faster depending on the project, but it makes live script editing [impracticable](#live-script-editing).
 
-<table style={{textAlign: "center"}}>
+<table style="text-align: center">
     <thead>
         <tr>
             <th>Test</th>
@@ -50,7 +49,12 @@ TurboWarp uses a *compiler* while Scratch uses an *interpreter*. This allows Tur
 
 Consider the following script:
 
-![When green flag clicked, forever, move my variable steps](./assets/forever-move-my-variable-steps.svg)
+```scratch
+when flag clicked
+forever
+  move (my variable) steps
+end
+```
 
 Scratch's interpreter walks an [abstract syntax tree](https://en.wikipedia.org/wiki/Abstract_syntax_tree) at runtime. Internally that looks like this:
 

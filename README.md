@@ -12,12 +12,14 @@ If you'd like to write a new page, we'd prefer that you ask us first before you 
 
 ## Local Development
 
-This website is built with [Docusaurus](https://docusaurus.io/). Documentation is inside the `docs` folder, generally that is all you will have to touch. We accept pull requests.
+Documentation is inside the `docs` folder, generally that is all you will have to touch.
+
+To convert the markdown into a website, we have a custom static site generator also maintained in this repo in the `builder` folder.
 
 ```bash
-npm install
-# For development:
+npm ci
+# For development -> open http://localhost:3000/
 npm start
-# For production:
+# For production -> see build folder
 npm run build
 ```

@@ -1,0 +1,82 @@
+/*
+Syntax highlighting colors for Prism tokens, based on:
+
+    https://github.com/FormidableLabs/prism-react-renderer/tree/d307f34360ecc4f0b4aadde4f72d09fd6dbf0132/src/themes
+    https://github.com/microsoft/vscode/tree/3d6e57bea86a8b4eecce467d6ae09a8cabdeeac0/extensions/theme-defaults/themes
+
+under the licenses:
+
+    MIT License
+
+    Copyright (c) 2018 Formidable
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE.
+
+and:
+
+    MIT License
+
+    Copyright (c) 2015 - present Microsoft Corporation
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE.
+*/
+
+/* Light (VS Code Light+) */
+.code-block pre { color: #000000; background-color: #ffffff; }
+.token.keyword, .token.boolean { color: #0000ff; }
+.token.class-name, .token.constant { color: #267f99; }
+.token.string { color: #a31515; }
+.token.number { color: #098658; }
+.token.function { color: #795e26; }
+.token.comment { color: #008000; }
+.token.tag { color: #800000; }
+.token.attr-name { color: #e50000; }
+.token.attr-value { color: #0000ff; }
+.token.attr-equals { color: #000000; }
+
+/* Dark (VS Code Dark+) */
+@media (prefers-color-scheme: dark) {
+  .code-block pre { color: #d4d4d4; background-color: #1e1e1e; }
+  .token.keyword, .token.boolean { color: #569cd6; }
+  .token.class-name, .token.constant { color: #4ec9b0; }
+  .token.string { color: #ce9178; }
+  .token.number { color: #b5cea8; }
+  .token.function { color: #dcdcaa; }
+  .token.comment { color: #6a9955; }
+  .token.tag { color: #569cd6; }
+  .token.attr-name { color: #9cdcfe; }
+  .token.attr-value { color: #ce9178; }
+  .token.attr-equals { color: #d4d4d4; }
+}

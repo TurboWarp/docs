@@ -1,0 +1,14 @@
+<ul>
+  <% for (const item of items) { %>
+    <li<% if (item.items) { %> class="sidebar-category"<% } %>>
+      <% if (item.route) { %>
+        <a href="<%= item.route %>"<% if (item.route === route) { %> aria-current="page"<% } %>><%= item.label %></a>
+      <% } else { %>
+        <span><%= item.label %></span>
+      <% } %>
+      <% if (item.items) { %>
+        <%- include("sidebar", {items: item.items, route}) %>
+      <% } %>
+    </li>
+  <% } %>
+</ul>

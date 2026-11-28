@@ -1,6 +1,5 @@
 ---
 slug: /packager/offline
-hide_table_of_contents: true
 sidebar_label: Offline Packager
 ---
 

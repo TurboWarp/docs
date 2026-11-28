@@ -1,7 +1,3 @@
----
-hide_table_of_contents: true
----
-
 # Introduction to custom extensions
 
 Custom extensions are a way for you to add new blocks to TurboWarp using JavaScript.

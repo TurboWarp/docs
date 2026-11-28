@@ -1,6 +1,5 @@
 ---
 slug: /new-compiler
-hide_table_of_contents: true
 ---
 
 # New Compiler
@@ -19,7 +18,7 @@ The new compiler is used on the website, the packager, and the desktop app (v1.1
 
 The performance gain varies a lot depending on the project. Some projects run twice as fast, while others are unchanged, but there should be no projects that run slower.
 
-<table style={{textAlign: "center"}}>
+<table style="text-align: center">
     <thead>
         <tr>
             <th>Test</th>
@@ -82,7 +81,15 @@ The broad idea is that the compiler analyzes scripts to determine what kinds of 
 
 Consider this script that sums integers from 1 to 100. Suppose that the block is marked as "run without screen refresh" and warp timer is disabled.
 
-![Script that sums 1 to 100](./assets/sum-1-to-100.svg)
+```scratch
+define sum 1 to 100
+set [sum v] to [0]
+set [i v] to [1]
+repeat (100)
+  change [sum v] by (i)
+  change [i v] by (1)
+end
+```
 
 The old compiler generates:
 

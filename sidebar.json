@@ -1,0 +1,69 @@
+[
+  "intro",
+  "website/unshared-projects",
+  "website/cloud-variables",
+  {
+    "label": "Advanced Settings",
+    "items": [
+      "website/settings/overview",
+      "website/settings/custom-fps",
+      "website/settings/interpolation",
+      "website/settings/high-quality-pen",
+      "website/settings/remove-fencing",
+      "website/settings/remove-misc-limits",
+      "website/settings/infinite-clones",
+      "website/settings/warp-timer",
+      "website/settings/custom-stage-size",
+      "website/settings/disable-compiler"
+    ]
+  },
+  "website/new-compiler",
+  "website/embedding",
+  "website/how-it-works",
+  "website/javascript",
+  "website/return",
+  "website/cors",
+  "website/farbling",
+  "website/turbowarp-blocks",
+  "website/translate",
+  "website/url-parameters",
+  "website/scratch-accounts",
+  "website/donate",
+  {
+    "label": "Packager",
+    "link": "packager/home",
+    "items": [
+      "packager/embedding",
+      "packager/commercial-use",
+      "packager/dynamic-stage-resize",
+      "packager/special-cloud-behaviors",
+      "packager/offline"
+    ]
+  },
+  {
+    "label": "Development",
+    "link": "development/home",
+    "items": [
+      {
+        "label": "Custom Extension Tutorial",
+        "items": [
+          "development/extensions/introduction",
+          "development/extensions/hello-world",
+          "development/extensions/inputs",
+          "development/extensions/async",
+          "development/extensions/sandbox",
+          "development/extensions/unsandboxed",
+          "development/extensions/better-development-server",
+          "development/extensions/assorted-apis",
+          "development/extensions/hats",
+          "development/extensions/compatibility",
+          "development/extensions/share",
+          "development/extensions/wrapping-up"
+        ]
+      },
+      "development/getting-started",
+      "development/globals",
+      "development/scratchx"
+    ]
+  }
+]

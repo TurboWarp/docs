@@ -1,6 +1,5 @@
 ---
 slug: /custom-stage-size
-hide_table_of_contents: true
 ---
 
 # Custom Stage Size

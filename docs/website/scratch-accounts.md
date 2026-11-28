@@ -1,6 +1,5 @@
 ---
 slug: /scratch-accounts
-hide_table_of_contents: true
 ---
 
 # Scratch Accounts & TurboWarp
