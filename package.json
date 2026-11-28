@@ -18,7 +18,6 @@
     "github-slugger": "^2.0.0",
     "markdown-it": "^15.0.3",
     "markdown-it-container": "^4.0.0",
-    "pagefind": "^1.6.0",
     "prismjs": "^1.30.0"
   }
 }

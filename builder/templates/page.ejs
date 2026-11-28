@@ -19,6 +19,7 @@
     <link rel="stylesheet" href="/assets/code-theme.css">
     <script>document.documentElement.classList.add("js");</script>
     <script src="/assets/site.js" defer></script>
+    <script src="/assets/search.js" defer></script>
   </head>
   <body>
     <header class="navbar">
@@ -28,7 +29,7 @@
           <span>TurboWarp Documentation</span>
         </a>
         <form class="navbar-search" action="/search" role="search">
-          <input type="search" name="q" placeholder="Search" aria-label="Search documentation">
+          <input type="search" name="q" placeholder="Search" aria-label="Search documentation" autocomplete="off">
         </form>
       </div>
     </header>
@@ -65,7 +66,7 @@
         })();
       </script>
 
-      <main class="content"<% if (indexed) { %> data-pagefind-body<% } %>>
+      <main class="content">
         <%- contentHTML %>
       </main>
     </div>

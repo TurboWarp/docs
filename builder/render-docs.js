@@ -163,7 +163,7 @@ md.renderer.rules.heading_close = (tokens, idx) => {
   if (!id) {
     return `</${tag}>\n`;
   }
-  return `<a class="hash-link" href="#${escapeHTML(id)}" aria-label="Link to this section" data-pagefind-ignore>#</a></${tag}>\n`;
+  return `<a class="hash-link" href="#${escapeHTML(id)}" aria-label="Link to this section">#</a></${tag}>\n`;
 };
 
 md.renderer.rules.fence = (tokens, idx, options, env) => {
@@ -221,10 +221,44 @@ export const parseFrontMatter = (source, name) => {
   return { frontMatter, markdown: source.slice(match[0].length) };
 };
 
+const stripHTML = (html) =>
+  html
+    .replace(/<!--[\s\S]*?-->/g, "")
+    .replace(/<script[\s\S]*?<\/script>/gi, "")
+    .replace(/<[^>]*>/g, " ");
+
+/**
+ * Splits a page into sections at each heading for the search index. Code blocks are left out
+ * because they made search results worse.
+ * @param {object[]} tokens markdown-it tokens
+ * @returns {{id: string, heading: string, text: string}[]} The first section is the text before any heading
+ */
+const getSearchSections = (tokens) => {
+  const sections = [{ id: "", heading: "", text: "" }];
+  for (let i = 0; i < tokens.length; i++) {
+    const token = tokens[i];
+    if (token.type === "heading_open") {
+      const id = token.attrGet("id");
+      if (id) {
+        sections.push({ id, heading: getPlainText(tokens[i + 1].children).trim(), text: "" });
+      }
+      i++;
+    } else if (token.type === "inline") {
+      sections.at(-1).text += getPlainText(token.children) + " ";
+    } else if (token.type === "html_block") {
+      sections.at(-1).text += stripHTML(token.content) + " ";
+    }
+  }
+  for (const section of sections) {
+    section.text = section.text.replace(/\s+/g, " ").trim();
+  }
+  return sections;
+};
+
 /**
  * @param {string} markdown
  * @param {object} env Information about the page and callbacks, see builder.js
- * @returns {{html: string, title: string, description: string}}
+ * @returns {{html: string, title: string, description: string, searchSections: object[]}}
  */
 export const renderDocs = (markdown, env) => {
   const tokens = md.parse(markdown, env);
@@ -238,5 +272,6 @@ export const renderDocs = (markdown, env) => {
     html: md.renderer.render(tokens, md.options, env),
     title: h1 === -1 ? "" : getPlainText(tokens[h1 + 1].children).trim(),
     description: paragraph === -1 ? "" : getPlainText(tokens[paragraph + 1].children).trim(),
+    searchSections: getSearchSections(tokens),
   };
 };

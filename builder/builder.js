@@ -2,7 +2,6 @@ import * as fs from "node:fs";
 import * as fsPromises from "node:fs/promises";
 import * as pathUtil from "node:path";
 import chokidar from "chokidar";
-import * as pagefind from "pagefind";
 import renderTemplate from "./render-template.js";
 import { parseFrontMatter, renderDocs } from "./render-docs.js";
 
@@ -166,7 +165,36 @@ class Builder {
       page.description = result.description;
       page.title = page.frontMatter.title || result.title;
       page.sidebarLabel = page.frontMatter.sidebar_label || page.title;
+      page.searchSections = result.searchSections;
     }
+
+    // Search results with the same score are shown in sidebar order, then the pages not in the sidebar.
+    const searchOrder = new Set();
+    const addToSearchOrder = (items) => {
+      for (const item of items) {
+        if (typeof item === "string") {
+          searchOrder.add(item);
+        } else {
+          if (item.link) searchOrder.add(item.link);
+          addToSearchOrder(item.items);
+        }
+      }
+    };
+    addToSearchOrder(sidebar);
+    for (const page of pages) {
+      searchOrder.add(page.id);
+    }
+    addFile(
+      "/search-index.json",
+      JSON.stringify(
+        Array.from(searchOrder, (id) => ({
+          title: pagesById[id].title,
+          route: pagesById[id].route,
+          sections: pagesById[id].searchSections,
+        }))
+      ),
+      "search index"
+    );
 
     const renderPage = (data) =>
       renderTemplate("page.ejs", {
@@ -174,7 +202,6 @@ class Builder {
         sidebar,
         pages: pagesById,
         description: "",
-        indexed: true,
         noindex: false,
         ...data,
       });
@@ -203,7 +230,7 @@ class Builder {
         title: "Search",
         route: "/search",
         contentHTML: renderTemplate("search.ejs", {}),
-        indexed: false,
+        noindex: true,
       }),
       "search page"
     );
@@ -214,7 +241,6 @@ class Builder {
         title: "Page Not Found",
         route: "/404",
         contentHTML: renderTemplate("not-found.ejs", {}),
-        indexed: false,
         noindex: true,
       }),
       "404 page"
@@ -243,17 +269,6 @@ class Builder {
     if (errors.length) {
       throw new Error(`Build failed:\n${errors.map((error) => ` - ${error}`).join("\n")}`);
     }
-
-    // Pages are added by URL so that results link to /cors instead of /cors.html
-    const { index } = await pagefind.createIndex();
-    for (const page of pages) {
-      await index.addHTMLFile({ url: page.route, content: build.files[routeToOutputPath(page.route)] });
-    }
-    const { files: searchFiles } = await index.getFiles();
-    for (const file of searchFiles) {
-      addFile(`/pagefind/${file.path}`, Buffer.from(file.content), "search index");
-    }
-    await pagefind.close();
 
     return build;
   }

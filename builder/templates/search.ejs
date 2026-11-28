@@ -1,16 +1,4 @@
 <h1>Search</h1>
-<link rel="stylesheet" href="/pagefind/pagefind-ui.css">
-<script src="/pagefind/pagefind-ui.js"></script>
-<div id="search"></div>
-<script>
-  const searchUI = new PagefindUI({
-    element: "#search",
-    showSubResults: true,
-    showImages: false,
-    autofocus: true
-  });
-  const query = new URLSearchParams(location.search).get("q");
-  if (query) {
-    searchUI.triggerSearch(query);
-  }
-</script>
+<div id="search-page-results">
+  <noscript>Search requires JavaScript.</noscript>
+</div>
