@@ -20,7 +20,7 @@ We develop and maintain several things used in various places of the Scratch com
 
 [types](https://github.com/TurboWarp/types) and [types-tw](https://github.com/TurboWarp/types-tw) contain type definitions for the Scratch and TurboWarp runtimes,
 
-[clouddata.turbowarp.org](https://github.com/TurboWarp/cloud-server) is the largest public cloud variable server not operated by the Scratch Foundation.
+[clouddata.turbowarp.org](https://github.com/TurboWarp/cloud-server) is our cloud variable server.
 
 [trampoline.turbowarp.org](https://github.com/turbowarp/trampoline) is our caching proxy for the Scratch API so that TurboWarp,
 
