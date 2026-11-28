@@ -1,11 +1,14 @@
 [
   "intro",
-  "website/unshared-projects",
   "website/cloud-variables",
+  "website/embedding",
+  "website/unshared-projects",
+  "website/scratch-accounts",
+  "website/farbling",
+  "website/url-parameters",
   {
     "label": "Advanced Settings",
     "items": [
-      "website/settings/overview",
       "website/settings/custom-fps",
       "website/settings/interpolation",
       "website/settings/high-quality-pen",
@@ -17,18 +20,29 @@
       "website/settings/disable-compiler"
     ]
   },
-  "website/new-compiler",
-  "website/embedding",
-  "website/how-it-works",
-  "website/javascript",
-  "website/return",
-  "website/cors",
-  "website/farbling",
-  "website/turbowarp-blocks",
-  "website/translate",
-  "website/url-parameters",
-  "website/scratch-accounts",
-  "website/donate",
+  {
+    "label": "Compiler",
+    "items": [
+      "website/how-it-works",
+      "website/javascript",
+      "website/new-compiler"
+    ]
+  },
+  {
+    "label": "New blocks",
+    "items": [
+      "website/return",
+      "website/turbowarp-blocks",
+      "website/cors"
+    ]
+  },
+  {
+    "label": "Contribute",
+    "items": [
+      "website/translate",
+      "website/donate"
+    ]
+  },
   {
     "label": "Packager",
     "link": "packager/home",
@@ -38,6 +52,12 @@
       "packager/dynamic-stage-resize",
       "packager/special-cloud-behaviors",
       "packager/offline"
+    ]
+  },
+  {
+    "label": "Desktop App",
+    "items": [
+      "desktop/rich-presence"
     ]
   },
   {

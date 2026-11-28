@@ -9,7 +9,6 @@ TurboWarp has its own cloud variable server independent of Scratch.
 Some things to keep in mind:
 
  - Anyone can change their username using the "Edit > Change Username" menu. A user who appears to be named "griffpatch" is most likely not the real griffpatch.
- - To reduce abuse, the cloud variable server rejects any username that doesn't belong to an existing Scratch account.
  - Names of Scratch Team members cannot be used due to potential abuse. That includes ScratchCat.
  - The variable length limit has been increased to 100000 characters.
  - Cloud variables can still only hold numbers.
@@ -18,8 +17,6 @@ Some things to keep in mind:
  - Do not abuse cloud variables to make unmoderated chat rooms.
  - There are no public cloud variable history logs.
  - Sensing colors or motion using the video sensing extension is disabled when cloud variables or custom extensions are used.
-
----
 
 ## For bot developers and advanced users {#advanced}
 
@@ -90,7 +87,7 @@ For this reason, your project ID options should be strings, not an integer or ot
 
 ### Usernames {#username}
 
-The cloud variable protocol requires you to provide a username. The server tries to ensure that all usernames are safe before allowing the connection. We recommend just setting the username to `player` followed by between 2 and 7 random numbers as your connection will start faster (we won't ask the Scratch API to validate it). If your bot needs a specific username, store it in a separate variable.
+The cloud variable protocol requires you to provide a username. We recommend just setting the username to `player` followed by between 2 and 7 random numbers as your connection will start faster (we won't ask the Scratch API to validate it). If your bot needs a specific username, store it in a separate variable.
 
 <details>
 <summary>If you are developing a cloud variable library</summary>

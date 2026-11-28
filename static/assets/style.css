@@ -163,6 +163,12 @@ a:where(:visited) {
   padding-left: 0.4rem;
   border-left: 1px solid var(--border);
 }
+.sidebar-category .sidebar-category > :first-child {
+  margin-top: 0;
+}
+.sidebar-category .sidebar-category ul {
+  margin-bottom: 0;
+}
 .sidebar-toggle {
   display: none;
 }

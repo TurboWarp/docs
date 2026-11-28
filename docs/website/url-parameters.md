@@ -42,7 +42,7 @@ https://turbowarp.org/fullscreen?scale=2
 
 ## Disable compiler {#nocompile}
 
-The `nocompile` option turns off the compiler. You probably shouldn't enable this.
+The `nocompile` option turns off [the compiler](/how). This makes scripts run as slow as in regular Scratch, but allows live script editing. See the related addon "Disable compiler in editor" if you want to use this automatically in the editor.
 
 https://turbowarp.org/?nocompile
 

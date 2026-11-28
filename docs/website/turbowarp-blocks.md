@@ -4,9 +4,7 @@ slug: /blocks
 
 # TurboWarp Blocks
 
-TurboWarp has a section of blocks that allows you to use certain features previously not accessible to Scratch projects.
-
-NEW: TurboWarp now supports unsandboxed extensions which add new blocks! https://extensions.turbowarp.org/
+The called "TurboWarp Blocks" has a few new blocks in it. The name and composition of this extension predates the custom extension system by a couple years, which is why it's a bit unusual.
 
 ## is compiled? and is TurboWarp? {#is-compiled}
 
@@ -16,11 +14,7 @@ NEW: TurboWarp now supports unsandboxed extensions which add new blocks! https:/
 
 See https://scratch.mit.edu/projects/414716080/
 
-These blocks are "compatible" with Scratch because they're actually just modified argument reporters.
-
-:::warning
-Every block beyond this warning is **incompatible** with Scratch. Projects that use them **cannot** be uploaded to the Scratch website. If you don't use any TurboWarp exclusive blocks, then there should be no issue with making your project in TurboWarp and uploading it to Scratch.
-:::
+This is the only block in this list that is "compatible" with Scratch since it's actually just an argument reporter.
 
 ## last key pressed {#last-key-pressed}
 
