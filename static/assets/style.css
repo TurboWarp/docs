@@ -260,6 +260,7 @@ a:where(:visited) {
   color: var(--text-muted);
   text-decoration: none;
   opacity: 0;
+  user-select: none;
 }
 :is(h2, h3, h4, h5, h6):hover > .hash-link,
 .hash-link:focus {
