@@ -1,7 +1,3 @@
----
-slug: /cloud-variables
----
-
 # Cloud Variables
 
 TurboWarp has its own cloud variable server independent of Scratch.

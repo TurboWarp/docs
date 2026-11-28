@@ -1,7 +1,3 @@
----
-slug: /unshared-projects
----
-
 # Unshared projects
 
 Starting in late 2022, unshared projects can no longer be opened on TurboWarp, forkphorus, and other third-party sites due to changes to the Scratch API.

@@ -1,7 +1,3 @@
----
-slug: /embedding
----
-
 # Embedding
 
 You can use TurboWarp to embed a Scratch project in your website using an `<iframe>`. For the best experience, use this template:

@@ -1,7 +1,3 @@
----
-slug: /high-quality-pen
----
-
 # High Quality Pen
 
 High Quality Pen allows pen projects to render at a higher resolution rather than being stuck at 480x360 and disables some coordinate rounding in the editor.
@@ -19,8 +15,8 @@ Not all projects will look better with high quality pen enabled.
       <th>High Quality Pen On</th>
     </tr>
     <tr>
-      <td><img src="./hqp-off.png" width="457" height="425"></td>
-      <td><img src="./hqp-on.png" width="457" height="425"></td>
+      <td><img src="./assets/hqp-off.png" width="457" height="425"></td>
+      <td><img src="./assets/hqp-on.png" width="457" height="425"></td>
     </tr>
   </tbody>
 </table>

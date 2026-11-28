@@ -1,7 +1,3 @@
----
-slug: /blocks
----
-
 # TurboWarp Blocks
 
 The called "TurboWarp Blocks" has a few new blocks in it. The name and composition of this extension predates the custom extension system by a couple years, which is why it's a bit unusual.

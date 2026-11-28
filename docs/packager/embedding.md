@@ -1,5 +1,4 @@
 ---
-slug: /packager/embedding
 sidebar_label: Embedding
 ---
 

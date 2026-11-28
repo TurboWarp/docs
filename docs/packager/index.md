@@ -1,7 +1,3 @@
----
-slug: /packager/
----
-
 # TurboWarp Packager
 
 :::info

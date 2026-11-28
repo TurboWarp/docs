@@ -1,51 +1,51 @@
 [
-  "intro",
-  "website/cloud-variables",
-  "website/embedding",
-  "website/unshared-projects",
-  "website/scratch-accounts",
-  "website/farbling",
-  "website/url-parameters",
+  "index",
+  "cloud-variables",
+  "embedding",
+  "unshared-projects",
+  "scratch-accounts",
+  "farbling",
+  "url-parameters",
   {
     "label": "Advanced Settings",
     "items": [
-      "website/settings/custom-fps",
-      "website/settings/interpolation",
-      "website/settings/high-quality-pen",
-      "website/settings/remove-fencing",
-      "website/settings/remove-misc-limits",
-      "website/settings/infinite-clones",
-      "website/settings/warp-timer",
-      "website/settings/custom-stage-size",
-      "website/settings/disable-compiler"
+      "custom-fps",
+      "interpolation",
+      "high-quality-pen",
+      "remove-fencing",
+      "remove-misc-limits",
+      "infinite-clones",
+      "warp-timer",
+      "custom-stage-size",
+      "disable-compiler"
     ]
   },
   {
     "label": "Compiler",
     "items": [
-      "website/how-it-works",
-      "website/javascript",
-      "website/new-compiler"
+      "how",
+      "javascript",
+      "new-compiler"
     ]
   },
   {
     "label": "New blocks",
     "items": [
-      "website/return",
-      "website/turbowarp-blocks",
-      "website/cors"
+      "return",
+      "blocks",
+      "cors"
     ]
   },
   {
     "label": "Contribute",
     "items": [
-      "website/translate",
-      "website/donate"
+      "translate",
+      "donate"
     ]
   },
   {
     "label": "Packager",
-    "link": "packager/home",
+    "link": "packager/index",
     "items": [
       "packager/embedding",
       "packager/commercial-use",
@@ -62,7 +62,7 @@
   },
   {
     "label": "Development",
-    "link": "development/home",
+    "link": "development/index",
     "items": [
       {
         "label": "Custom Extension Tutorial",

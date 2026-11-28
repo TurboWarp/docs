@@ -1,7 +1,3 @@
----
-slug: /infinite-clones
----
-
 # Infinite Clones
 
 Infinite Clones disables Scratch's 300 clone limit.

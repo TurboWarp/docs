@@ -1,5 +1,4 @@
 ---
-slug: /advanced-settings
 sidebar_label: Overview
 ---
 

@@ -1,7 +1,3 @@
----
-slug: /development/getting-started
----
-
 # Modding Introduction
 
 These are the instructions for setting up a development environment for TurboWarp itself. This is useful if you want to submit pull requests to us or make your own mod.

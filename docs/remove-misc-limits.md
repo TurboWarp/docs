@@ -1,7 +1,3 @@
----
-slug: /remove-misc-limits
----
-
 # Remove Miscellaneous Limits
 
 Disables various limits that aren't significant enough to get a dedicated toggle.

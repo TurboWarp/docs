@@ -1,7 +1,3 @@
----
-slug: /packager/commercial-use
----
-
 # Can I sell projects made with the TurboWarp Packager?
 
 :::note

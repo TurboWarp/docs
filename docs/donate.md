@@ -1,7 +1,3 @@
----
-slug: /donate
----
-
 # Donations
 
 TurboWarp stopped accepting donations in July 2025.

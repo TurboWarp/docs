@@ -1,7 +1,3 @@
----
-slug: /farbling
----
-
 # Farbling
 
 Many browsers employ a technique known as [farbling](https://jshelter.org/farbling/) to improve privacy. This improves privacy, but causes issues for many sites including Scratch and TurboWarp.

@@ -1,7 +1,3 @@
----
-slug: /scratch-accounts
----
-
 # Scratch Accounts & TurboWarp
 
 While you can't sign in to your Scratch account on TurboWarp, you can still run projects without sharing them, upload projects to Scratch, and use your own username.

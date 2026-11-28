@@ -107,7 +107,7 @@ export const build = (mode) => {
       const sourcePath = pathUtil.join(docsRoot, file);
       const { frontMatter, markdown } = parseFrontMatter(fs.readFileSync(sourcePath, "utf-8"), name);
       const id = file.replace(/\.md$/, "");
-      const route = (frontMatter.slug || `/${id}`).replace(/(.)\/$/, "$1");
+      const route = `/${id.replace(/(^|\/)index$/, "")}`;
       return { id, name, sourcePath, route, frontMatter, markdown, links: [], headingIds: [] };
     });
   const pagesById = Object.fromEntries(pages.map((page) => [page.id, page]));

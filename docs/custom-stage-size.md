@@ -1,7 +1,3 @@
----
-slug: /custom-stage-size
----
-
 # Custom Stage Size
 
 Changes the size of the Scratch stage from 480x360 (4:3) to something else.

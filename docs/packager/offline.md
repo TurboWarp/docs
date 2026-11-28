@@ -1,5 +1,4 @@
 ---
-slug: /packager/offline
 sidebar_label: Offline Packager
 ---
 

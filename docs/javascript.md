@@ -1,7 +1,3 @@
----
-slug: /javascript
----
-
 # How to download the JavaScript
 
 ## Short Answer {#short}

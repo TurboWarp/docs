@@ -1,7 +1,3 @@
----
-slug: /development
----
-
 # Development
 
 If you want to build TurboWarp itself (scratch-gui, scratch-vm, etc.), see [Modding Introduction](./getting-started.md).

@@ -1,7 +1,3 @@
----
-slug: /new-compiler
----
-
 # New Compiler
 
 The compiler is the part of TurboWarp that converts projects to JavaScript. On September 20, 2025, we released a new compiler that is better at analyzing the scripts inside projects to generate even faster JavaScript.

@@ -1,7 +1,3 @@
----
-slug: /packager/dynamic-stage-resize
----
-
 # Dynamic stage resize
 
 :::info

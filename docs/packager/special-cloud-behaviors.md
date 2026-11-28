@@ -1,7 +1,3 @@
----
-slug: /packager/special-cloud-behaviors
----
-
 # Special cloud behaviors
 
 :::info

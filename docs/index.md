@@ -1,5 +1,4 @@
 ---
-slug: /
 title: Home
 ---
 
@@ -11,7 +10,7 @@ The TurboWarp open source project is a community of volunteers that want to push
 
 [TurboWarp](https://turbowarp.org/) is our fork of Scratch. We added dark mode, integrated a bunch of optional addons to enhance usability, added a compiler, and improved performance across the entire dependency stack. It is a hard fork of Scratch.
 
-[TurboWarp Desktop](https://desktop.turbowarp.org/) allows using TurboWarp as a desktop application for Windows, macOS, and Linux. It has a focus on wide platform support, such as old versions of various operating systems, and security.
+[TurboWarp Desktop](https://desktop.turbowarp.org/) allows using TurboWarp as a desktop application for Windows, macOS, and Linux. It has a focus on wide platform support, such as old versions of various operating systems, and security. It's one download that gives anyone a fully-integrated programming language, game engine (or anything engine), and tools to distribute that work outside of the editor.
 
 [TurboWarp Extensions](https://extensions.turbowarp.org/) is the official source of extensions maintained by the project itself, extending the capabilities of the Scratch platforms in various ways. These show up in the editor directly. Substantial effort is put into maintaining compatibility and ensuring a Scratch-like security model.
 

@@ -210,7 +210,7 @@ md.renderer.rules.fence = (tokens, idx, options, env) => {
  * @returns {{frontMatter: Record<string, string>, markdown: string}}
  */
 export const parseFrontMatter = (source, name) => {
-  const KEYS = ["slug", "title", "sidebar_label"];
+  const KEYS = ["title", "sidebar_label"];
   const match = source.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/);
   if (!match) {
     return { frontMatter: {}, markdown: source };

@@ -1,7 +1,3 @@
----
-slug: /development/scratchx
----
-
 # ScratchX & TurboWarp
 
 TurboWarp has primitive support for using ScratchX extensions and loading ScratchX projects (.sbx). ScratchX was a modified version of Scratch 2 created by the Scratch Team that allowed using unofficial extensions. ScratchX no longer functions due to Flash being removed from all major browsers, and the website was finally shut down in early 2023.

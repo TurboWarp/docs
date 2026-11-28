@@ -1,7 +1,3 @@
----
-slug: /desktop/rich-presence
----
-
 # Rich Presence
 
 TurboWarp Desktop supports Rich Presence, which can display the name of the project you're working on and how long you've been working on it on your profile in a certain chat app.

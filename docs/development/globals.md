@@ -1,7 +1,3 @@
----
-slug: /development/globals
----
-
 # Globals
 
 Global variables that can be accessed using the developer console, for convenience.

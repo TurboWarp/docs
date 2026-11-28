@@ -1,7 +1,3 @@
----
-slug: /interpolation
----
-
 # Interpolation
 
 Interpolation makes motion animations in projects appear smoother by interpolating movement of sprites between frames. It's basically higher framerate without affecting how fast scripts run.
