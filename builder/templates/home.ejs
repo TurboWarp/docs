@@ -1,0 +1,25 @@
+<main class="home">
+  <div class="home-hero">
+    <h1>TurboWarp Documentation</h1>
+    <form class="search-form home-search" action="/search" role="search">
+      <input type="search" name="q" placeholder="Search the documentation" aria-label="Search documentation" autocomplete="off" autofocus>
+    </form>
+  </div>
+
+  <nav class="home-grid" aria-label="Pages">
+    <% for (const card of sidebar) { %>
+      <section class="home-card">
+        <h2>
+          <% if (card.route) { %>
+            <a href="<%= card.route %>"><%= card.label %></a>
+          <% } else { %>
+            <%= card.label %>
+          <% } %>
+        </h2>
+        <% if (card.items) { %>
+          <%- include("sidebar", {items: card.items, route}) %>
+        <% } %>
+      </section>
+    <% } %>
+  </nav>
+</main>

@@ -503,3 +503,102 @@ pre.blocks svg {
   gap: 0.25rem;
   margin: 0 -0.6rem;
 }
+
+body:has(.home-search) .navbar-search {
+  display: none;
+}
+.home {
+  max-width: var(--layout-width);
+  margin: 0 auto;
+  padding: 0 var(--layout-padding) 3rem;
+}
+.home-hero {
+  padding: 3rem 0 2.5rem;
+  text-align: center;
+}
+.home-hero h1 {
+  margin: 0 0 1.25rem;
+  font-size: 2.25rem;
+  line-height: 1.2;
+}
+.home-search {
+  position: relative;
+  max-width: 36rem;
+  margin: 0 auto;
+  text-align: left;
+}
+.home-search input {
+  font: inherit;
+  font-size: 1.125rem;
+  width: 100%;
+  padding: 0.7rem 1rem;
+  color: var(--text);
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+.home-search input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+  border-color: transparent;
+}
+.home-search .search-dropdown {
+  left: 0;
+  width: auto;
+}
+
+/* Masonry: cards flow down each column, so the tall Development card doesn't leave gaps in a row */
+.home-grid {
+  columns: 16rem 3;
+  column-gap: 1rem;
+}
+.home-card {
+  break-inside: avoid;
+  margin-bottom: 1rem;
+  padding: 0.75rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.home-card h2 {
+  margin: 0 0 0.25rem;
+  padding: 0 0.6rem;
+  font-size: 1.125rem;
+}
+.home-card h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+.home-card h2 a:hover {
+  text-decoration: underline;
+}
+.home-card ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.home-card li + li {
+  margin-top: 0;
+}
+.home-card ul a {
+  display: block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  text-decoration: none;
+}
+.home-card ul a:hover {
+  background: var(--hover);
+}
+.home-card .sidebar-category > span {
+  display: block;
+  margin-top: 0.25rem;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.875rem;
+  font-weight: bold;
+  color: var(--text-muted);
+}
+.home-card .sidebar-category ul {
+  margin: 0 0 0.5rem 0.6rem;
+  padding-left: 0.4rem;
+  border-left: 1px solid var(--border);
+}

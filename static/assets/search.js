@@ -142,130 +142,134 @@ const renderResult = (entry, highlight) => {
   return link;
 };
 
-const form = document.querySelector(".navbar-search");
-const input = form.querySelector("input");
+document.querySelectorAll(".search-form").forEach((form, formIndex) => {
+  const input = form.querySelector("input");
 
-const dropdown = document.createElement("div");
-dropdown.className = "search-dropdown";
-dropdown.id = "search-dropdown";
-dropdown.setAttribute("role", "listbox");
-dropdown.setAttribute("aria-label", "Search results");
-dropdown.hidden = true;
-form.append(dropdown);
-
-input.setAttribute("role", "combobox");
-input.setAttribute("aria-autocomplete", "list");
-input.setAttribute("aria-controls", dropdown.id);
-input.setAttribute("aria-expanded", "false");
-
-let options = [];
-let activeOption = -1;
-
-const setActiveOption = (i) => {
-  options[activeOption]?.classList.remove("active");
-  activeOption = i;
-  const option = options[i];
-  if (option) {
-    option.classList.add("active");
-    // Not scrollIntoView() because that also scrolls the page
-    if (option.offsetTop < dropdown.scrollTop) {
-      dropdown.scrollTop = option.offsetTop;
-    } else if (option.offsetTop + option.offsetHeight > dropdown.scrollTop + dropdown.clientHeight) {
-      dropdown.scrollTop = option.offsetTop + option.offsetHeight - dropdown.clientHeight;
-    }
-    input.setAttribute("aria-activedescendant", option.id);
-  } else {
-    input.removeAttribute("aria-activedescendant");
-  }
-};
-
-const closeDropdown = () => {
+  const dropdown = document.createElement("div");
+  dropdown.className = "search-dropdown";
+  dropdown.id = `search-dropdown-${formIndex}`;
+  dropdown.setAttribute("role", "listbox");
+  dropdown.setAttribute("aria-label", "Search results");
   dropdown.hidden = true;
+  form.append(dropdown);
+
+  input.setAttribute("role", "combobox");
+  input.setAttribute("aria-autocomplete", "list");
+  input.setAttribute("aria-controls", dropdown.id);
   input.setAttribute("aria-expanded", "false");
-  setActiveOption(-1);
-};
 
-const updateDropdown = async () => {
-  const query = input.value;
-  let index;
-  try {
-    index = await loadIndex();
-  } catch (e) {
-    options = [];
-    dropdown.textContent = `Could not load search: ${e.message}`;
-    dropdown.hidden = false;
-    return;
-  }
-  if (query !== input.value) {
-    return;
-  }
-  if (!query.trim()) {
-    closeDropdown();
-    return;
-  }
+  let options = [];
+  let activeOption = -1;
 
-  const { results, highlight } = search(index, query);
-  const perPage = new Map();
-  const shown = results
-    .filter((entry) => {
-      const count = (perPage.get(entry.page) || 0) + 1;
-      perPage.set(entry.page, count);
-      return count <= DROPDOWN_LIMIT_PER_PAGE;
-    })
-    .slice(0, DROPDOWN_LIMIT);
-  options = shown.map((entry) => renderResult(entry, highlight));
-  if (results.length > shown.length) {
-    const all = document.createElement("a");
-    all.className = "search-result search-result-all";
-    all.href = `/search?q=${encodeURIComponent(query)}`;
-    all.textContent = `See all ${results.length} results`;
-    options.push(all);
-  }
-  options.forEach((option, i) => {
-    option.id = `search-option-${i}`;
-    option.setAttribute("role", "option");
-    option.tabIndex = -1;
-  });
-  dropdown.replaceChildren(...options);
-  dropdown.scrollTop = 0;
-  if (!options.length) {
-    dropdown.textContent = "No results";
-  }
-  activeOption = -1;
-  setActiveOption(options.length ? 0 : -1);
-  dropdown.hidden = false;
-  input.setAttribute("aria-expanded", "true");
-};
-
-input.addEventListener("focus", () => {
-  loadIndex().catch(() => {});
-  if (input.value.trim()) updateDropdown();
-});
-input.addEventListener("pointerenter", () => loadIndex().catch(() => {}));
-input.addEventListener("input", updateDropdown);
-input.addEventListener("keydown", (e) => {
-  if (dropdown.hidden) return;
-  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-    e.preventDefault();
-    if (options.length) {
-      const direction = e.key === "ArrowDown" ? 1 : -1;
-      setActiveOption((activeOption + direction + options.length) % options.length);
+  const setActiveOption = (i) => {
+    options[activeOption]?.classList.remove("active");
+    activeOption = i;
+    const option = options[i];
+    if (option) {
+      option.classList.add("active");
+      // Not scrollIntoView() because that also scrolls the page
+      if (option.offsetTop < dropdown.scrollTop) {
+        dropdown.scrollTop = option.offsetTop;
+      } else if (option.offsetTop + option.offsetHeight > dropdown.scrollTop + dropdown.clientHeight) {
+        dropdown.scrollTop = option.offsetTop + option.offsetHeight - dropdown.clientHeight;
+      }
+      input.setAttribute("aria-activedescendant", option.id);
+    } else {
+      input.removeAttribute("aria-activedescendant");
     }
-  } else if (e.key === "Enter" && options[activeOption]) {
-    e.preventDefault();
-    location.href = options[activeOption].href;
-  } else if (e.key === "Escape") {
-    closeDropdown();
-  }
-});
-// Keep focus in the input so that clicking a result doesn't close the dropdown before the click happens
-dropdown.addEventListener("pointerdown", (e) => e.preventDefault());
-form.addEventListener("focusout", (e) => {
-  if (!form.contains(e.relatedTarget)) closeDropdown();
+  };
+
+  const closeDropdown = () => {
+    dropdown.hidden = true;
+    input.setAttribute("aria-expanded", "false");
+    setActiveOption(-1);
+  };
+
+  const updateDropdown = async () => {
+    const query = input.value;
+    let index;
+    try {
+      index = await loadIndex();
+    } catch (e) {
+      options = [];
+      dropdown.textContent = `Could not load search: ${e.message}`;
+      dropdown.hidden = false;
+      return;
+    }
+    if (query !== input.value) {
+      return;
+    }
+    if (!query.trim()) {
+      closeDropdown();
+      return;
+    }
+
+    const { results, highlight } = search(index, query);
+    const perPage = new Map();
+    const shown = results
+      .filter((entry) => {
+        const count = (perPage.get(entry.page) || 0) + 1;
+        perPage.set(entry.page, count);
+        return count <= DROPDOWN_LIMIT_PER_PAGE;
+      })
+      .slice(0, DROPDOWN_LIMIT);
+    options = shown.map((entry) => renderResult(entry, highlight));
+    if (results.length > shown.length) {
+      const all = document.createElement("a");
+      all.className = "search-result search-result-all";
+      all.href = `/search?q=${encodeURIComponent(query)}`;
+      all.textContent = `See all ${results.length} results`;
+      options.push(all);
+    }
+    options.forEach((option, i) => {
+      option.id = `search-option-${formIndex}-${i}`;
+      option.setAttribute("role", "option");
+      option.tabIndex = -1;
+    });
+    dropdown.replaceChildren(...options);
+    dropdown.scrollTop = 0;
+    if (!options.length) {
+      dropdown.textContent = "No results";
+    }
+    activeOption = -1;
+    setActiveOption(options.length ? 0 : -1);
+    dropdown.hidden = false;
+    input.setAttribute("aria-expanded", "true");
+  };
+
+  input.addEventListener("focus", () => {
+    loadIndex().catch(() => {});
+    if (input.value.trim()) updateDropdown();
+  });
+  input.addEventListener("pointerenter", () => loadIndex().catch(() => {}));
+  // An autofocused input is focused before this script runs, so the focus listener never fires.
+  if (document.activeElement === input) loadIndex().catch(() => {});
+  input.addEventListener("input", updateDropdown);
+  input.addEventListener("keydown", (e) => {
+    if (dropdown.hidden) return;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      if (options.length) {
+        const direction = e.key === "ArrowDown" ? 1 : -1;
+        setActiveOption((activeOption + direction + options.length) % options.length);
+      }
+    } else if (e.key === "Enter" && options[activeOption]) {
+      e.preventDefault();
+      location.href = options[activeOption].href;
+    } else if (e.key === "Escape") {
+      closeDropdown();
+    }
+  });
+  // Keep focus in the input so that clicking a result doesn't close the dropdown before the click happens
+  dropdown.addEventListener("pointerdown", (e) => e.preventDefault());
+  form.addEventListener("focusout", (e) => {
+    if (!form.contains(e.relatedTarget)) closeDropdown();
+  });
 });
 
 const searchPage = document.getElementById("search-page-results");
 if (searchPage) {
+  const input = document.querySelector(".navbar-search input");
   const query = new URLSearchParams(location.search).get("q") || "";
   input.value = query;
   if (query.trim()) {

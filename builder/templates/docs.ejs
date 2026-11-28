@@ -1,0 +1,39 @@
+<div class="layout">
+  <button class="sidebar-toggle" type="button" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M2 3.5h12M2 8h12M2 12.5h12"></path></svg>
+    Menu
+  </button>
+  <aside class="sidebar" id="sidebar">
+    <nav aria-label="Pages">
+      <%- include("sidebar", {items: sidebar, route}) %>
+    </nav>
+  </aside>
+  <script>
+    // Inline so that it runs before the page is shown.
+    // Keep the sidebar scrolled to the same place as the previous page, but make sure the current page is visible.
+    (function () {
+      var sidebar = document.getElementById("sidebar");
+      try {
+        sidebar.scrollTop = +sessionStorage.getItem("sidebar-scroll");
+      } catch (e) {}
+      var current = sidebar.querySelector('[aria-current="page"]');
+      if (current) {
+        var sidebarRect = sidebar.getBoundingClientRect();
+        var currentRect = current.getBoundingClientRect();
+        var visibleBottom = Math.min(sidebarRect.bottom, innerHeight);
+        if (currentRect.top < sidebarRect.top || currentRect.bottom > visibleBottom) {
+          sidebar.scrollTop += (currentRect.top + currentRect.bottom) / 2 - (sidebarRect.top + visibleBottom) / 2;
+        }
+      }
+      addEventListener("pagehide", function () {
+        try {
+          sessionStorage.setItem("sidebar-scroll", sidebar.scrollTop);
+        } catch (e) {}
+      });
+    })();
+  </script>
+
+  <main class="content">
+    <%- contentHTML %>
+  </main>
+</div>

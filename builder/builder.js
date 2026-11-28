@@ -170,14 +170,19 @@ export const build = (mode) => {
     "search index"
   );
 
-  const renderPage = (data) =>
+  const renderShell = (data) =>
     renderTemplate("page.ejs", {
       siteURL: SITE_URL,
-      sidebar,
       description: "",
       noindex: false,
       usesScratchblocks: false,
       ...data,
+    });
+
+  const renderPage = ({ contentHTML, ...data }) =>
+    renderShell({
+      ...data,
+      bodyHTML: renderTemplate("docs.ejs", { sidebar, route: data.route, contentHTML }),
     });
 
   for (const page of pages) {
@@ -198,6 +203,16 @@ export const build = (mode) => {
     }
     addFile(routeToOutputPath(from), renderTemplate("redirect.ejs", { siteURL: SITE_URL, to }), "redirects.json");
   }
+
+  addFile(
+    "/index.html",
+    renderShell({
+      title: "Home",
+      route: "/",
+      bodyHTML: renderTemplate("home.ejs", { sidebar, route: "/" }),
+    }),
+    "home page"
+  );
 
   addFile(
     "/search.html",
@@ -225,7 +240,7 @@ export const build = (mode) => {
     "/sitemap.xml",
     renderTemplate("sitemap.ejs", {
       siteURL: SITE_URL,
-      routes: pages.map((page) => page.route).sort(),
+      routes: ["/", ...pages.map((page) => page.route)].sort(),
     }),
     "sitemap"
   );

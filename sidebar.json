@@ -1,11 +1,15 @@
 [
-  "index",
-  "cloud-variables",
-  "embedding",
-  "unshared-projects",
-  "scratch-accounts",
-  "farbling",
-  "url-parameters",
+  {
+    "label": "General",
+    "items": [
+      "cloud-variables",
+      "embedding",
+      "unshared-projects",
+      "scratch-accounts",
+      "farbling",
+      "url-parameters"
+    ]
+  },
   {
     "label": "Advanced Settings",
     "items": [
