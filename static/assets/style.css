@@ -171,8 +171,10 @@ a:visited {
 }
 
 @media (min-width: 801px) {
-  html {
-    scroll-padding-top: calc(var(--navbar-height) + 0.75rem);
+  /* Not scroll-padding on html because then browsers think the search box is hidden under the navbar and
+  scroll the page every time you type in it */
+  .content [id] {
+    scroll-margin-top: calc(var(--navbar-height) + 0.75rem);
   }
   .navbar {
     position: sticky;

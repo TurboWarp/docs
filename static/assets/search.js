@@ -167,7 +167,12 @@ const setActiveOption = (i) => {
   const option = options[i];
   if (option) {
     option.classList.add("active");
-    option.scrollIntoView({ block: "nearest" });
+    // Not scrollIntoView() because that also scrolls the page
+    if (option.offsetTop < dropdown.scrollTop) {
+      dropdown.scrollTop = option.offsetTop;
+    } else if (option.offsetTop + option.offsetHeight > dropdown.scrollTop + dropdown.clientHeight) {
+      dropdown.scrollTop = option.offsetTop + option.offsetHeight - dropdown.clientHeight;
+    }
     input.setAttribute("aria-activedescendant", option.id);
   } else {
     input.removeAttribute("aria-activedescendant");
@@ -222,6 +227,7 @@ const updateDropdown = async () => {
     option.tabIndex = -1;
   });
   dropdown.replaceChildren(...options);
+  dropdown.scrollTop = 0;
   if (!options.length) {
     dropdown.textContent = "No results";
   }
@@ -280,6 +286,7 @@ if (searchPage) {
       }
     );
   } else {
+    searchPage.textContent = "Type in the search box above to search the documentation.";
     input.focus();
   }
 }
