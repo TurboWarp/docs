@@ -5,10 +5,9 @@ TurboWarp has its own cloud variable server independent of Scratch.
 Some things to keep in mind:
 
  - Anyone can change their username using the "Edit > Change Username" menu. A user who appears to be named "griffpatch" is most likely not the real griffpatch.
- - Names of Scratch Team members cannot be used due to potential abuse. That includes ScratchCat.
+ - Cloud variables are now saved for up to 30 days of inactivity. This is a new experiment we're trying, so no promises, but hopefully we can keep data around now.
  - The variable length limit has been increased to 100000 characters.
  - Cloud variables can still only hold numbers.
- - Cloud variables are reset whenever the server restarts or when no one is in the project for a short period of time, so things like leaderboards won't be saved very long.
  - Cloud variables are disabled when the editor is opened.
  - There are no public cloud variable history logs.
  - We don't allow unmoderated chat rooms either.
