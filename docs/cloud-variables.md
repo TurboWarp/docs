@@ -16,20 +16,20 @@ Some things to keep in mind:
 
 ## For bot developers and advanced users {#advanced}
 
-We allow and encourage developing bots and custom clients. However, due to persistent abuse, we ask you to follow a few rules. Remember that **this is a free service operated by volunteers.** The CPU to parse messages and the bandwidth to send messages to other users is not free. The information below is applicable to both users and authors of cloud variable libraries.
+We allow and encourage developing bots and custom clients. Remember that **this is a free service operated by volunteers**, we have a couple asks to help keep it sustainable. The information below is applicable to both users and authors of cloud variable libraries.
 
 ### Protocol {#protocol}
 
-The protocol is the [same as Scratch's cloud variables](https://github.com/TurboWarp/cloud-server/blob/master/doc/protocol.md). We provide a [barebones reference library for Node.js](https://www.npmjs.com/package/@turbowarp/mist). As the protocol is fully open, you do not need to use our library if you don't want to.
+The protocol is the [same as Scratch's cloud variables](https://github.com/TurboWarp/cloud-server/blob/master/doc/protocol.md). We provide a [barebones reference library for Node.js](https://github.com/TurboWarp/mist). As the protocol is fully open, you can use any library you want. There are many to choose from.
 
 ### User-Agent is required {#user-agent}
 
-Bots must provide a valid [User-Agent](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/User-Agent) header in their connection. That includes contact information (such as a Scratch profile link, email address, GitHub issue page, etc.) and the name and version of the cloud variable library being used (if applicable). Exact syntax does not matter; just needs to be human readable. Some examples of good User-Agents:
+Bots must provide a valid [User-Agent](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/User-Agent) header. It must include contact information (such as a Scratch username, email address, GitHub issues, etc.) and the name and version of the cloud variable library being used (if applicable). Exact syntax does not matter; just needs to be human readable. Some examples of good User-Agents:
 
  - `multiplayer leaderboard bot by https://scratch.mit.edu/users/TestMuffin`
  - `cloud-variable-library/1.0.1 contact@example.com`
 
-The only exception is if your bot is running in a browser where you can't control the User-Agent. In this case, your browser will automatically include other headers like Origin with the name of your website anyway. Pretending to be a browser is not okay and is easy to detect.
+Exception: If your bot is running in a web browser where you can't control the User-Agent. In this case, your browser automatically includes enough alternative headers that we can check what your use case is.
 
 Ask the author of your cloud variable library or refer to your WebSocket library's documentation about custom headers to learn how to add a User-Agent.
 
@@ -72,18 +72,18 @@ const ws = new WebSocket("wss://clouddata.turbowarp.org", {
 
 ### Project ID {#project-id}
 
-Project IDs are not limited to just numbers -- they can be any text you want. If you're using a custom ID for a project that doesn't live on the Scratch website, use text like `example.com/my-project` so that we can verify your project is legitimate. If we see a lot of cloud variable activity using a project ID that doesn't make sense, we will disable that project ID.
+Project IDs are not limited to just numbers -- they can be any text you want. If you're using a custom ID for a project that doesn't live on the Scratch website, use a human-readable ID like `example.com/my-project` so that we can verify your use case is legitimate.
 
 <details>
 <summary>If you are developing a cloud variable library</summary>
 
-For this reason, your project ID options should be strings, not an integer or other numeric type.
+For this reason, your project ID options should allow strings, not restrict to integers or other numeric types.
 
 </details>
 
 ### Usernames {#username}
 
-The cloud variable protocol requires you to provide a username. We recommend just setting the username to `player` followed by between 2 and 7 random numbers as your connection will start faster (we won't ask the Scratch API to validate it). If your bot needs a specific username, store it in a separate variable.
+The cloud variable protocol requires you to provide a username. If you're making a bot, we recommend you use your Scratch username or just hardcode `player`.
 
 <details>
 <summary>If you are developing a cloud variable library</summary>
@@ -94,17 +94,19 @@ As long as you are forcing users to have a valid User-Agent, the username is red
 
 ### Don't rapidly open and close connections {#one-connection}
 
-We've seen a pattern of bots opening a connection, closing it, and then immediately opening a new one in an endless loop. The end result is a slow bot that uses way more network and CPU resources than it has any reason to, which is not allowed. We think this is because some poorly designed libraries have APIs that let people write code like this:
+We've seen a pattern of bots opening a connection, closing it, and then immediately opening a new one in an endless loop. The end result is a slow bot that uses way more network and CPU resources than it has any reason to. We think this is because some poorly designed libraries have APIs that let people write code like this:
 
 ```py
+# bad hypothetical code, don't write this
 while True:
     value = cloudlibrary.get_var(project_id, username, user_agent, variable_name)
     print(f"{variable_name} is {value}")
 ```
 
-Where `cloudlibrary.get_var` is implemented by opening a connection and then closing it immediately. Instead, libraries should offer [event-driven](https://en.wikipedia.org/wiki/Event-driven_programming) APIs. Instead of constantly asking the server for the latest values, open exactly one WebSocket, and let the server send updates as they happen. WebSockets are very efficient: If no variables are changing, the connection remains idle. If there are a lot of variables changing, you'll get the updates as soon as possible. Equivalent code might instead be:
+Where `cloudlibrary.get_var` is opens a connection and then closes it after reading variables. Instead, libraries should offer [event-driven](https://en.wikipedia.org/wiki/Event-driven_programming) APIs. Instead of constantly asking for the latest values, open one WebSocket and let the server send updates as they come in. WebSockets are efficient: If no variables are changing, the connection remains almost idle. If there are a lot of variables changing, you'll get the updates as soon as possible. Equivalent code might instead be:
 
 ```py
+# better hypothetical code
 def on_set(name, value):
     print(f"{name} is {value}")
 connection = cloudlibrary.connect(project_id, username, user_agent, on_set)
@@ -114,15 +116,15 @@ It is possible to offer an API like `get_var` as long as the implementation is e
 
 ### Updates are buffered {#buffering}
 
-For performance, the server will buffer up several cloud variable updates to send out as one group. Updates are not guaranteed to be sent in the same order they are received, and some updates may be skipped entirely. Because of this buffering, sending updated variables more than 10 times per second is completely redundant.
+To improve performance, the server can use server-side buffering of messages. That means when the server receives a new variable from someone, it won't send that out right away. Instead, it waits a tiny bit so that it, and other variables changes at the same time, can be sent out in one big newline-separated batch. The ordering of variables within one batch is arbitrary, and if a variable is updated multiple times in one buffering window, only the last value is sent.
 
 ### Respond to pings {#pings}
 
-The server will periodically send a [WebSocket ping frame](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API/Writing_WebSocket_servers#pings_and_pongs_the_heartbeat_of_websockets), and you must respond with a pong or else the connection will drop. Refer to the documentation for your WebSocket library to see how to enable ping/pong support if it isn't enabled by default.
+The server will periodically send [WebSocket pings](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API/Writing_WebSocket_servers#pings_and_pongs_the_heartbeat_of_websockets). You must respond with appropriate pong or the server will kick you out. Refer to the documentation for your WebSocket library to see how to enable ping/pong support if it isn't enabled by default.
 
-### Important debug information {#debug}
+### For debugging {#debug}
 
 To make things easier for us, you, and anyone using your library, please log these things somewhere (such as in error messages) instead of silently ignoring them:
 
- - WebSocket close codes. All of the 4XXX codes are [listed in this table](https://github.com/TurboWarp/cloud-server/blob/master/doc/protocol.md#server---client). Would you rather see `connection closed` or `connection closed with code 4002`? Looking up the latter's code in the table makes it clear that the username is the problem.
- - Invalid JSON received from the server. If the server has something to tell you beyond just what the close code table says, it might send you a plain English sentence instead of a JSON object. When your JSON parser throws an error, you should log the actual raw text received from the server so you get error messages like `Received invalid JSON from server: The cloud data library you are using is putting your Scratch account at risk by sending us your login token for no reason` instead of `JSON.parse: unexpected character at line 1 column 1 of the JSON data`. Which of those would you rather see?
+ - WebSocket close codes. All of the 4XXX codes are [listed in this table](https://github.com/TurboWarp/cloud-server/blob/master/doc/protocol.md#server---client). The error messages `connection closed` and `connection closed with code 4002` both accurately describe a situation where the connection was blocked due to an invalid username, but only the latter makes this clear.
+ - Invalid JSON received from the server. If the server has something it needs you to know that it cannot convey via exit code alone, we sometimes send you just a plain text (non-JSON-encoded) message.
