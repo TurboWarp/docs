@@ -10,8 +10,8 @@ Some things to keep in mind:
  - Cloud variables can still only hold numbers.
  - Cloud variables are reset whenever the server restarts or when no one is in the project for a short period of time, so things like leaderboards won't be saved very long.
  - Cloud variables are disabled when the editor is opened.
- - Do not abuse cloud variables to make unmoderated chat rooms.
  - There are no public cloud variable history logs.
+ - We don't allow unmoderated chat rooms either.
  - Sensing colors or motion using the video sensing extension is disabled when cloud variables or custom extensions are used.
 
 ## For bot developers and advanced users {#advanced}
