@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node --watch builder/server.js",
     "dev": "node --watch builder/server.js",
-    "build": "node builder/build-production.js"
+    "build-production": "node builder/build-production.js"
   },
   "engines": {
     "node": ">=24"

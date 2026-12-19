@@ -103,7 +103,7 @@ npm ci
 npm link
 
 # for some packages (eg. storage), you may need to build for your changes to apply
-npm run build
+npm run webpack
 
 # tell scratch-gui to use your local copy of the package
 cd ../scratch-gui

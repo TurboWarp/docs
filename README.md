@@ -21,5 +21,5 @@ npm ci
 # For development -> open http://localhost:3000/
 npm start
 # For production -> see build folder
-npm run build
+npm run build-production
 ```
