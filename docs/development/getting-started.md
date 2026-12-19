@@ -57,7 +57,7 @@ This starts the live development server for most packages, if there is one. For 
 While `npm start` is useful for development, at some point you'll need to get raw files out. You can do this with:
 
 ```bash
-npm run build
+npm run webpack
 ```
 
 The output will be in the `build` folder.
@@ -66,15 +66,15 @@ When deploying TurboWarp to a live website, you should enable production mode. T
 
 ```bash
 # mac, linux
-NODE_ENV=production npm run build
+NODE_ENV=production npm run webpack
 
 # windows command prompt (untested)
 set NODE_ENV=production
-npm run build
+npm run webpack
 
 # windows powershell
 $env:NODE_ENV="production"
-npm run build
+npm run webpack
 ```
 
 By default TurboWarp generates links like `https://turbowarp.org/editor.html#123`. However, by setting the variables `ROOT=/` and `ROUTING_STYLE=wildcard` (in the same way that you set `NODE_ENV=production`), you can get routes like `https://turbowarp.org/123/editor` instead. Note that this requires a server that will setup the proper aliases. The webpack development server in scratch-gui is setup for this. For production you'd want something more like https://github.com/TurboWarp/turbowarp.org.
@@ -102,7 +102,7 @@ npm ci
 # tell npm that this is your local copy of the package
 npm link
 
-# for some packages (eg. storage, svg-renderer), you may need to build for your changes to apply
+# for some packages (eg. storage), you may need to build for your changes to apply
 npm run build
 
 # tell scratch-gui to use your local copy of the package
