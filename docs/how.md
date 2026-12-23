@@ -116,14 +116,14 @@ The interpreter overhead is added on top of the overhead of JavaScript itself. A
 TurboWarp's compiler removes all of that overhead by converting scripts directly to JavaScript functions. For example, the above script becomes:
 
 ```js
-const myVariable = stage.variables["`jEk@4|i[#Fk?(8x)AV.-my variable"];
-return function* () {
+setFunction(function* () {
   let t;
   while (true) {
     runtime.ext_scratch3_motion._moveSteps(((t = +myVariable.value) === t ? t : 0), target);
     yield;
   }
-};
+});
+var myVariable = stage.variables["`jEk@4|i[#Fk?(8x)AV.-my variable"];
 ```
 
 Things to notice:
@@ -134,6 +134,7 @@ Things to notice:
  - As this is a single JavaScript function, we can't easily implement [live script editing](#live-script-editing)
  - If the JavaScript JIT notices that a certain variable is always a number, it can theoretically optimize accordingly.
  - This JavaScript looks very strange compared to typical human-written JavaScript and runs slower because we maintain compatibility with edge case Scratch behaviors.
+ - `setFunction` defines the core code, and the stuff below is one-time set up. It's split this way as part of a scheme to optimize starting a script repeatedly and tricking your browser into compiling the code better, though those aren't visible in this example.
  - We manually formatted the JavaScript and renamed some variables to make it more readable. The real code uses variable names like `b0` and has no formatting.
 
 Of course, this is a very simple script where the interpreter overhead is negligible, which is the case for most projects. It's only when you execute thousands of blocks per frame that the interpreter's overhead becomes significant.
@@ -141,53 +142,61 @@ Of course, this is a very simple script where the interpreter overhead is neglig
 Here's a more complex example: a sorting algorithm - bubble sort.
 
 ```js
-const length = stage.variables["O;aH~(njYNn}Bl@}!%pS-length-"];
-const list = stage.variables["O;aH~(njYNn}Bl@}!%pS-list-list"];
-const newLength = stage.variables["O;aH~(njYNn}Bl@}!%pS-new-"];
-const i = stage.variables["O;aH~(njYNn}Bl@}!%pS-i-"];
-const temp = stage.variables["O;aH~(njYNn}Bl@}!%pS-tmp-"];
-return function fun1_sort () {
+setFunction(function fun1_sort () {
   length.value = list.value.length;
+  var lengthValue = length.value;
+  var newLengthValue = newLength.value;
+  var iValue = i.value;
+  var tempValue = temp.value;
   // repeat until length = 0
-  while (!(length.value === 0)) {
-    newLength.value = 0;
-    i.value = 1;
+  while (!(lengthValue === 0)) {
+    newLengthValue = 0;
+    iValue = 1;
     // repeat length - 1 times
-    for (var counter = (length.value - 1); counter > 0; counter--) {
+    for (var counter = (lengthValue - 1); counter > 0; counter--) {
       // change i by 1
-      i.value = (i.value + 1);
+      iValue = (iValue + 1);
       // if item i - 1 of list is greater than item i of list
       if (
         compareGreaterThan(
-          (list.value[(i.value - 1) - 1] ?? ""),
-          (list.value[i.value - 1] ?? "")
+          (list.value[(iValue - 1) - 1] ?? ""),
+          (list.value[iValue - 1] ?? "")
         )
       ) {
         // swap item i and i - 1 of list
-        temp.value = (list.value[i.value - 1] ?? "");
+        tempValue = (list.value[iValue - 1] ?? "");
         listReplace(
           list,
-          i.value,
-          (list.value[(i.value - 1) - 1] ?? "")
+          iValue,
+          (list.value[(iValue - 1) - 1] ?? "")
         );
         listReplace(
           list,
-          (i.value - 1),
-          temp.value
+          (iValue - 1),
+          tempValue
         );
-        newLength.value = i.value;
+        newLengthValue = iValue;
       }
     }
-    length.value = newLength.value;
+    lengthValue = newLengthValue;
   }
+  length.value = lengthValue;
+  newLength.value = newLengthValue;
+  i.value = iValue;
+  temp.value = tempValue;
   return "";
-};
+});
+var length = stage.variables["O;aH~(njYNn}Bl@}!%pS-length-"];
+var list = stage.variables["O;aH~(njYNn}Bl@}!%pS-list-list"];
+var newLength = stage.variables["O;aH~(njYNn}Bl@}!%pS-new-"];
+var i = stage.variables["O;aH~(njYNn}Bl@}!%pS-i-"];
+var temp = stage.variables["O;aH~(njYNn}Bl@}!%pS-tmp-"];
 ```
 
 Functions such as `compareGreaterThan` and `listReplace` are part of the TurboWarp runtime and are implemented to match the strange behaviors of Scratch. The functions used by bubble sort are shown below, for your reference. Accuracy and performance are a higher priority than readability for these functions as they tend to be quite hot.
 
 ```js
-const isNotActuallyZero = val => {
+var isNotActuallyZero = val => {
   if (typeof val !== 'string') return false;
   for (let i = 0; i < val.length; i++) {
     const code = val.charCodeAt(i);
@@ -198,7 +207,7 @@ const isNotActuallyZero = val => {
   return true;
 };
 
-const compareGreaterThanSlow = (v1, v2) => {
+var compareGreaterThanSlow = (v1, v2) => {
   let n1 = +v1;
   let n2 = +v2;
   if (n1 === 0 && isNotActuallyZero(v1)) {
@@ -206,7 +215,7 @@ const compareGreaterThanSlow = (v1, v2) => {
   } else if (n2 === 0 && isNotActuallyZero(v2)) {
     n2 = NaN;
   }
-  if (Number.isNaN(n1) || Number.isNaN(n2)) {
+  if (n1 !== n1 || n2 !== n2) {
     const s1 = ('' + v1).toLowerCase();
     const s2 = ('' + v2).toLowerCase();
     return s1 > s2;
@@ -214,9 +223,9 @@ const compareGreaterThanSlow = (v1, v2) => {
   return n1 > n2;
 };
 
-const compareGreaterThan = (v1, v2) => typeof v1 === 'number' && typeof v2 === 'number' && !Number.isNaN(v1) ? v1 > v2 : compareGreaterThanSlow(v1, v2);
+var compareGreaterThan = (v1, v2) => typeof v1 === 'number' && typeof v2 === 'number' && v1 === v1 ? v1 > v2 : compareGreaterThanSlow(v1, v2);
 
-const listIndexSlow = (index, length) => {
+var listIndexSlow = (index, length) => {
   if (index === 'last') {
     return length - 1;
   } else if (index === 'random' || index === 'any') {
@@ -232,7 +241,7 @@ const listIndexSlow = (index, length) => {
   return index - 1;
 };
 
-const listIndex = (index, length) => {
+var listIndex = (index, length) => {
   if (typeof index !== 'number') {
     return listIndexSlow(index, length);
   }
@@ -240,13 +249,20 @@ const listIndex = (index, length) => {
   return index < 1 || index > length ? -1 : index - 1;
 };
 
-const listReplace = (list, idx, value) => {
+var listReplaceSlow = (list, idx, value) => {
   const index = listIndex(idx, list.value.length);
   if (index === -1) {
     return;
   }
   list.value[index] = value;
-  list._monitorUpToDate = false;
+};
+
+var listReplace = (list, idx, value) => {
+  if (typeof idx === 'number' && idx >= 1 && idx <= list.value.length) {
+    list.value[(idx | 0) - 1] = value;
+  } else {
+    listReplaceSlow(list, idx, value);
+  }
 };
 ```
 
