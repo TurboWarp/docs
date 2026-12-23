@@ -157,11 +157,11 @@ export const build = (mode) => {
     });
   const sidebar = resolveSidebar(JSON.parse(fs.readFileSync(sidebarPath, "utf-8")));
 
-  // Search results with the same score are shown in sidebar order, then the pages not in the sidebar.
+  // Only pages in the sidebar are searchable. Results with the same score are shown in sidebar order.
   addFile(
     "/search-index.json",
     JSON.stringify(
-      Array.from(new Set([...sidebarPages, ...pages]), (page) => ({
+      Array.from(new Set(sidebarPages), (page) => ({
         title: page.title,
         route: page.route,
         sections: page.searchSections,

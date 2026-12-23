@@ -28,8 +28,7 @@
     "label": "Compiler",
     "items": [
       "how",
-      "javascript",
-      "new-compiler"
+      "javascript"
     ]
   },
   {

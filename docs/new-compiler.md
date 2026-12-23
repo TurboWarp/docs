@@ -1,5 +1,9 @@
 # New Compiler
 
+:::info
+This page reflects the compiler as it was in September 2025. The principles in here are still true, but the compiler has become smarter in many more ways that are not described here.
+:::
+
 The compiler is the part of TurboWarp that converts projects to JavaScript. On September 20, 2025, we released a new compiler that is better at analyzing the scripts inside projects to generate even faster JavaScript.
 
 :::warning
