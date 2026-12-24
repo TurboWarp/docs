@@ -2,7 +2,7 @@
 
 WebGL is a technology that your browser provides to websites to render graphics using your GPU (or your CPU's integrated GPU).
 
-Scratch and TurboWarp both use this to render the stage and its sprites. Using your GPU allows many spriets and visual effects such as whirl to not slow down your CPU too much, and is necessary to render pen lines and stamps as fast as possible. Even in TurboWarp, your program code still runs on one CPU core. It's just the rendering work that is handled by your GPU.
+Scratch and TurboWarp both use this to render the stage and its sprites. Using your GPU allows many sprites and visual effects such as whirl to not slow down your CPU too much, and is necessary to render pen lines and stamps as fast as possible. Even in TurboWarp, your program code still runs on one CPU core. It's just the rendering work that is handled by your GPU.
 
 ## WebGL errors
 
